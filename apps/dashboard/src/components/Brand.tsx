@@ -20,7 +20,7 @@ export function BrandName() {
     <span className="brand">
       <BrandMark />
       <span className="brand__name">
-        UPI<span>Kit</span>
+        Settle<span>UPI</span>
       </span>
     </span>
   );

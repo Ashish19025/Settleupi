@@ -10,6 +10,13 @@ describe('auth', () => {
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
   });
 
+  it('shows the SettleUPI brand name on the sign-in page', async () => {
+    mockApi({});
+    const { container } = renderApp('/login');
+    await screen.findByRole('heading', { name: 'Sign in' });
+    expect(container.querySelector('.brand__name')?.textContent).toBe('SettleUPI');
+  });
+
   it('logs in with the password, stores the token in sessionStorage and lands on the page you wanted', async () => {
     const api = mockApi({
       'POST /auth/login': (req) =>
@@ -27,7 +34,9 @@ describe('auth', () => {
     expect(getStoredToken()).toBe('tok123');
     expect(sessionStorage.getItem('settleupi.token')).toBe('tok123');
     // Subsequent API calls carry the bearer token.
-    const list = api.calls.find((c) => c.path === '/payments');
+    // Use the last /payments call: on slow runs the page can start one request before
+    // the redirect to /login, and that one correctly has no token.
+    const list = api.calls.filter((c) => c.path === '/payments').at(-1);
     expect(list?.headers.Authorization).toBe('Bearer tok123');
   });
 
