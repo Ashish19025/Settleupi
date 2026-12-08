@@ -1,10 +1,10 @@
-# UPIKit Expo checkout example
+# SettleUPI Expo checkout example
 
-A tiny Expo app that renders `UpiCheckout` from `@upikit/react-native` for a payment link created on your UPIKit server.
+A tiny Expo app that renders `UpiCheckout` from `@settleupi/react-native` for a payment link created on your SettleUPI server.
 
 ## Run
 
-1. Start the UPIKit API (see the repo root README) and create a payment link; copy its slug or `/pay/<slug>` URL.
+1. Start the SettleUPI API (see the repo root README) and create a payment link; copy its slug or `/pay/<slug>` URL.
 2. From this folder:
 
    ```sh
@@ -19,7 +19,7 @@ API URL: `http://10.0.2.2:4000` reaches your computer from the Android emulator.
 ## Important notes
 
 - **UPI apps only open on a real device.** Emulators have no GPay/PhonePe, so the buttons show a friendly "no UPI app" message there. The QR and UTR form still work.
-- This folder is intentionally **not** an npm workspace. `@upikit/*` come from `file:` links to `../../packages`; `metro.config.js` watches those folders so local source is used. Build core first (`npm run build -w @upikit/core` at the repo root) if your tooling needs `dist`.
+- This folder is intentionally **not** an npm workspace. `@settleupi/*` come from `file:` links to `../../packages`; `metro.config.js` watches those folders so local source is used. Build core first (`npm run build -w @settleupi/core` at the repo root) if your tooling needs `dist`.
 - **Android 11+** package visibility is handled by `plugins/withUpiQueries.js` (adds `<queries>` for the `upi` scheme). It needs a native build: `npx expo prebuild` or `npx expo run:android`. It does not apply in Expo Go.
 - **iOS** `LSApplicationQueriesSchemes` is set via `ios.infoPlist` in `app.json`.
 - `expo-clipboard` is only this example's choice for the copy button; the library takes a plain `copyToClipboard` callback.

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { UpiKitError, type PublicPayment } from '@upikit/core';
+import { SettleUpiError, type PublicPayment } from '@settleupi/core';
 import { useUpiPayment } from '../src';
 import { fakeClient, makePayment } from './helpers';
 
@@ -153,7 +153,7 @@ describe('useUpiPayment', () => {
 
   it('stops asking when the link does not exist', async () => {
     const get = vi.fn(async (): Promise<PublicPayment> => {
-      throw new UpiKitError('NOT_FOUND', 'Payment link not found.');
+      throw new SettleUpiError('NOT_FOUND', 'Payment link not found.');
     });
     const { result } = renderHook(() =>
       useUpiPayment('a', { client: fakeClient({ getPublicPayment: get }), pollMs: 1000 }),

@@ -1,4 +1,4 @@
-import { MemoryStore, UpiCollect } from '@upikit/server';
+import { MemoryStore, UpiCollect } from '@settleupi/server';
 import { describe, expect, it } from 'vitest';
 import { ConfigError, loadConfig } from '../src/config';
 import { DEMO_PAYEE, seedDemoData } from '../src/demo-data';

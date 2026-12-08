@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { isValidVpa, normalizeVpa } from '@upikit/core';
+import { isValidVpa, normalizeVpa } from '@settleupi/core';
 import { api, errorMessage, type Settings } from '../api';
 import { ErrorBanner, PageHeader, Skeleton } from '../components/ui';
 import { useAsync } from '../hooks';
@@ -104,7 +104,7 @@ export function SettingsPage() {
               {...field('payeeVpa')}
             />
             <p id="payeeVpa-hint" className="field__hint">
-              Payers pay this ID directly. UPIKit never touches the money.
+              Payers pay this ID directly. SettleUPI never touches the money.
             </p>
             {fieldError('payeeVpa')}
           </div>

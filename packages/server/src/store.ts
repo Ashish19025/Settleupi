@@ -1,4 +1,4 @@
-import type { Payment, PaymentEvent, PaymentStatus, Stats } from '@upikit/core';
+import type { Payment, PaymentEvent, PaymentStatus, Stats } from '@settleupi/core';
 
 /** Fields a state change may touch. `updatedAt` is always required. */
 export interface PaymentPatch {
@@ -28,9 +28,9 @@ export interface ListFilter {
  * relies on:
  *
  * - `update` only applies when the row still has `expectedStatus` (optimistic
- *   concurrency); otherwise it throws `UpiKitError('CONFLICT')`.
+ *   concurrency); otherwise it throws `SettleUpiError('CONFLICT')`.
  * - A UTR may belong to at most one payment whose status is `submitted` or `approved`;
- *   violating that throws `UpiKitError('UTR_ALREADY_USED')`.
+ *   violating that throws `SettleUpiError('UTR_ALREADY_USED')`.
  */
 export interface UpiStore {
   /** Throws CONFLICT when the id, slug or reference already exists. */

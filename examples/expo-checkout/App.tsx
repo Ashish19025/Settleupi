@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Button, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { StatusBar } from 'expo-status-bar';
-import { createUpiClient } from '@upikit/core';
-import { UpiCheckout } from '@upikit/react-native';
+import { createUpiClient } from '@settleupi/core';
+import { UpiCheckout } from '@settleupi/react-native';
 
 // 10.0.2.2 is the host machine as seen from the Android emulator.
 // On a real phone use your computer's LAN IP, e.g. http://192.168.1.20:4000.

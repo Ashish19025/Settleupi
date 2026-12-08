@@ -1,7 +1,7 @@
 {
-  "name": "@upikit/server",
+  "name": "@settleupi/server",
   "version": "0.1.0",
-  "description": "Drop-in Express router and storage (Postgres or in-memory) for UPIKit: create UPI payment links, collect UTRs, approve/reject and reconcile against bank statements.",
+  "description": "Drop-in Express router and storage (Postgres or in-memory) for SettleUPI: create UPI payment links, collect UTRs, approve/reject and reconcile against bank statements.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -40,7 +40,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@upikit/core": "^0.1.0"
+    "@settleupi/core": "^0.1.0"
   },
   "peerDependencies": {
     "express": "^4.21.0 || ^5.0.0",

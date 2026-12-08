@@ -1,18 +1,18 @@
 # Architecture
 
-UPIKit is a set of layers you can take whole or in part. Each layer only depends
+SettleUPI is a set of layers you can take whole or in part. Each layer only depends
 on the ones below it.
 
 ```
  ┌──────────────────────┐   ┌──────────────────────────┐   ┌───────────────────────┐
  │ apps/dashboard       │   │ your web app             │   │ your mobile app       │
- │ (Vite + React)       │   │ + @upikit/react          │   │ + @upikit/react-native│
+ │ (Vite + React)       │   │ + @settleupi/react          │   │ + @settleupi/react-native│
  └─────────┬────────────┘   └────────────┬─────────────┘   └──────────┬────────────┘
-           │        HTTP (JSON) via createUpiClient() from @upikit/core │
+           │        HTTP (JSON) via createUpiClient() from @settleupi/core │
            ▼                             ▼                              ▼
  ┌──────────────────────────────────────────────────────────────────────────────────┐
  │ apps/api  (or your own Express app)                                              │
- │   your auth  →  createUpiRouter(collect)  from @upikit/server                     │
+ │   your auth  →  createUpiRouter(collect)  from @settleupi/server                     │
  │                   └─ UpiCollect service  →  UpiStore (PostgresStore | MemoryStore)│
  └──────────────────────────────────────┬───────────────────────────────────────────┘
                                         ▼
@@ -40,7 +40,7 @@ on the ones below it.
 - Expiry is applied lazily: the first read or action after `expiresAt` moves a
   `created` payment to `expired` and records an event. The API also sweeps stale
   payments every five minutes so lists and stats stay accurate.
-- Every change writes a row to `upikit_payment_events` with who did it (`payer`,
+- Every change writes a row to `settleupi_payment_events` with who did it (`payer`,
   `system`, or the merchant's id). The dashboard shows it as a timeline.
 
 ## Why the payer types a UTR
@@ -51,7 +51,7 @@ reaches your server. The only shared fact both sides can see is the UTR (the
 12-digit UPI reference number) that appears in the payer's app and in the
 merchant's bank statement.
 
-So UPIKit treats a submitted UTR as a _claim_ and gives the merchant two ways to
+So SettleUPI treats a submitted UTR as a _claim_ and gives the merchant two ways to
 confirm it:
 
 1. **Manual** — check the bank app, then click Approve.
@@ -65,14 +65,14 @@ its webhooks — that is a different product, on purpose.
 
 ## Packages
 
-| Package                | Runs in           | Depends on                          |
-| ---------------------- | ----------------- | ----------------------------------- |
-| `@upikit/core`         | anywhere (ES2020) | `qrcode`                            |
-| `@upikit/server`       | Node.js 20+       | core, `express` (peer), `pg` (peer) |
-| `@upikit/react`        | browser / SSR     | core, `react` (peer)                |
-| `@upikit/react-native` | React Native      | core, `react-native-svg` (peer)     |
+| Package                   | Runs in           | Depends on                          |
+| ------------------------- | ----------------- | ----------------------------------- |
+| `@settleupi/core`         | anywhere (ES2020) | `qrcode`                            |
+| `@settleupi/server`       | Node.js 20+       | core, `express` (peer), `pg` (peer) |
+| `@settleupi/react`        | browser / SSR     | core, `react` (peer)                |
+| `@settleupi/react-native` | React Native      | core, `react-native-svg` (peer)     |
 
-`@upikit/core` holds everything that must behave the same everywhere: amount
+`@settleupi/core` holds everything that must behave the same everywhere: amount
 handling in integer paise, UPI link building and parsing, QR rendering without
 a network call, UTR validation, statement CSV parsing, the status machine, the
 error codes, and the typed HTTP client. The UI packages never call `fetch`
@@ -113,7 +113,7 @@ uniqueness is enforced by the database index, not by a read-then-write check.
 
 ## Deploying beyond your laptop
 
-The Compose file binds every port to `127.0.0.1`. Before exposing UPIKit:
+The Compose file binds every port to `127.0.0.1`. Before exposing SettleUPI:
 
 - put it behind HTTPS (the session token travels in a header);
 - set a long random `SESSION_SECRET` and a strong `ADMIN_PASSWORD`;

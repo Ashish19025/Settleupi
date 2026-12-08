@@ -1,27 +1,27 @@
-# @upikit/react
+# @settleupi/react
 
-Ready-made React UI for [UPIKit](../../README.md): a complete UPI checkout page plus the small pieces it is built from. No UI library, no network calls for the QR code, works with server rendering.
+Ready-made React UI for [SettleUPI](../../README.md): a complete UPI checkout page plus the small pieces it is built from. No UI library, no network calls for the QR code, works with server rendering.
 
-UPIKit never moves money. The payer pays your own UPI ID from their UPI app (QR or deep link), then types the 12-digit UTR. You approve it by hand or by reconciling a bank statement.
+SettleUPI never moves money. The payer pays your own UPI ID from their UPI app (QR or deep link), then types the 12-digit UTR. You approve it by hand or by reconciling a bank statement.
 
 ## Install
 
 ```sh
-npm install @upikit/react @upikit/core
+npm install @settleupi/react @settleupi/core
 ```
 
 `react` (18 or 19) is a peer dependency. Import the stylesheet once:
 
 ```tsx
-import '@upikit/react/styles.css';
+import '@settleupi/react/styles.css';
 ```
 
 ## Example
 
 ```tsx
-import '@upikit/react/styles.css';
+import '@settleupi/react/styles.css';
 import { useParams } from 'react-router-dom';
-import { UpiCheckout } from '@upikit/react';
+import { UpiCheckout } from '@settleupi/react';
 
 export function PayPage() {
   const { slug } = useParams();
@@ -35,7 +35,7 @@ export function PayPage() {
 }
 ```
 
-The server behind `baseUrl` is one that mounts `createUpiRouter` from `@upikit/server`.
+The server behind `baseUrl` is one that mounts `createUpiRouter` from `@settleupi/server`.
 
 > UPI deep links (the "Pay with UPI app" buttons) only open on phones that have a UPI app. On desktop, `UpiCheckout` hides them and shows the QR code to scan instead.
 
@@ -97,26 +97,26 @@ Returns `{ payment, loading, error, submitUtr, refresh }`. Polls while the statu
 
 ## Theming
 
-Every class is prefixed `upk-` and every colour is a CSS variable. Override them anywhere:
+Every class is prefixed `stl-` and every colour is a CSS variable. Override them anywhere:
 
 ```css
 :root {
-  --upk-accent: #0b7285;
-  --upk-radius: 8px;
+  --stl-accent: #0b7285;
+  --stl-radius: 8px;
 }
 ```
 
 | Variable                                           | Purpose                    |
 | -------------------------------------------------- | -------------------------- |
-| `--upk-font`, `--upk-mono`                         | Font stacks                |
-| `--upk-radius`                                     | Corner radius              |
-| `--upk-bg`, `--upk-surface`, `--upk-border`        | Backgrounds and borders    |
-| `--upk-text`, `--upk-muted`                        | Text                       |
-| `--upk-accent`, `--upk-accent-text`, `--upk-focus` | Primary button, focus ring |
-| `--upk-success[-bg]`, `--upk-warning[-bg]`         | Status colours             |
-| `--upk-danger[-bg]`, `--upk-info[-bg]`             | Status colours             |
+| `--stl-font`, `--stl-mono`                         | Font stacks                |
+| `--stl-radius`                                     | Corner radius              |
+| `--stl-bg`, `--stl-surface`, `--stl-border`        | Backgrounds and borders    |
+| `--stl-text`, `--stl-muted`                        | Text                       |
+| `--stl-accent`, `--stl-accent-text`, `--stl-focus` | Primary button, focus ring |
+| `--stl-success[-bg]`, `--stl-warning[-bg]`         | Status colours             |
+| `--stl-danger[-bg]`, `--stl-info[-bg]`             | Status colours             |
 
-Dark mode follows `prefers-color-scheme`. Add `class="upk-dark"` to force dark or `class="upk-light"` to force light.
+Dark mode follows `prefers-color-scheme`. Add `class="stl-dark"` to force dark or `class="stl-light"` to force light.
 
 ## License
 

@@ -1,4 +1,4 @@
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 
 export const LIMITS = {
   note: 200,
@@ -13,8 +13,8 @@ export const LIMITS = {
   csvChars: 2 * 1024 * 1024,
 } as const;
 
-export function invalid(message: string, details?: unknown): UpiKitError {
-  return new UpiKitError('VALIDATION_ERROR', message, details);
+export function invalid(message: string, details?: unknown): SettleUpiError {
+  return new SettleUpiError('VALIDATION_ERROR', message, details);
 }
 
 export function isPlainObject(value: unknown): value is Record<string, unknown> {

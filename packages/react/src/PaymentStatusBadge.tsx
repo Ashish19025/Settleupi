@@ -1,4 +1,4 @@
-import { STATUS_LABELS, type PaymentStatus } from '@upikit/core';
+import { STATUS_LABELS, type PaymentStatus } from '@settleupi/core';
 
 export interface PaymentStatusBadgeProps {
   status: PaymentStatus;
@@ -8,8 +8,8 @@ export interface PaymentStatusBadgeProps {
 /** Colour-coded pill with a plain-language label ("Payment to verify", "Paid", ...). */
 export function PaymentStatusBadge({ status, className }: PaymentStatusBadgeProps) {
   return (
-    <span className={`upk-badge upk-badge--${status}${className ? ` ${className}` : ''}`}>
-      <span className="upk-badge__dot" aria-hidden="true" />
+    <span className={`stl-badge stl-badge--${status}${className ? ` ${className}` : ''}`}>
+      <span className="stl-badge__dot" aria-hidden="true" />
       {STATUS_LABELS[status]}
     </span>
   );

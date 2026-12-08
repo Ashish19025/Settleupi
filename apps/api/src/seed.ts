@@ -1,13 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { UpiKitError } from '@upikit/core';
-import { PostgresStore, migrate } from '@upikit/server';
+import { SettleUpiError } from '@settleupi/core';
+import { PostgresStore, migrate } from '@settleupi/server';
 import pg from 'pg';
 import { seedDemoData } from './demo-data';
 import { APP_MIGRATIONS_DIR } from './paths';
 
 /**
- * `npm run seed -w @upikit/api`: inserts demo payments into DATABASE_URL and writes
+ * `npm run seed -w @settleupi/api`: inserts demo payments into DATABASE_URL and writes
  * demo/sample-statement.csv. Run it against a development database only.
  */
 async function run(): Promise<void> {
@@ -28,7 +28,7 @@ async function run(): Promise<void> {
     console.log(`Sample statement written to ${file}:\n`);
     console.log(csv);
   } catch (err) {
-    if (err instanceof UpiKitError && err.code === 'CONFLICT') {
+    if (err instanceof SettleUpiError && err.code === 'CONFLICT') {
       console.error(
         'Demo data is already in this database (a payment for Rahul Verma exists). Nothing changed.',
       );

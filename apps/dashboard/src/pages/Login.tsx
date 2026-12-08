@@ -38,7 +38,7 @@ export function LoginPage() {
       <form className="card auth-card" onSubmit={submit} noValidate>
         <BrandName />
         <h1>Sign in</h1>
-        <p className="muted">Enter the dashboard password you set for your UPIKit server.</p>
+        <p className="muted">Enter the dashboard password you set for your SettleUPI server.</p>
         <div className="field">
           <label htmlFor="password">Password</label>
           <input

@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { isUpiKitError, isValidUtr, normalizeUtr, UTR_LENGTH } from '@upikit/core';
+import { isSettleUpiError, isValidUtr, normalizeUtr, UTR_LENGTH } from '@settleupi/core';
 
 export interface UtrFormProps {
   /** Receives the normalized 12-digit UTR. Reject (throw) to show the error under the form. */
@@ -11,7 +11,7 @@ export interface UtrFormProps {
 const HINT = "Find the 12-digit UTR / UPI Ref No. in your UPI app's transaction details.";
 
 function describeError(err: unknown): string {
-  if (isUpiKitError(err)) {
+  if (isSettleUpiError(err)) {
     if (err.code === 'UTR_ALREADY_USED') {
       return 'This UTR has already been used for another payment. Check the number in your UPI app.';
     }
@@ -65,17 +65,17 @@ export function UtrForm({ onSubmit, disabled, className }: UtrFormProps) {
 
   return (
     <form
-      className={`upk-form${className ? ` ${className}` : ''}`}
+      className={`stl-form${className ? ` ${className}` : ''}`}
       onSubmit={handleSubmit}
       noValidate
     >
-      <div className="upk-field">
-        <label htmlFor={utrId} className="upk-label">
+      <div className="stl-field">
+        <label htmlFor={utrId} className="stl-label">
           UTR / UPI Ref No.
         </label>
         <input
           id={utrId}
-          className="upk-input upk-input--mono"
+          className="stl-input stl-input--mono"
           inputMode="numeric"
           autoComplete="off"
           placeholder="4123 4567 8901"
@@ -89,22 +89,22 @@ export function UtrForm({ onSubmit, disabled, className }: UtrFormProps) {
             if (fieldError) setFieldError(null);
           }}
         />
-        <p id={hintId} className="upk-hint">
+        <p id={hintId} className="stl-hint">
           {HINT}
         </p>
         {fieldError && (
-          <p id={errId} className="upk-error" role="alert">
+          <p id={errId} className="stl-error" role="alert">
             {fieldError}
           </p>
         )}
       </div>
-      <div className="upk-field">
-        <label htmlFor={`${id}-name`} className="upk-label">
-          Your name <span className="upk-optional">(optional)</span>
+      <div className="stl-field">
+        <label htmlFor={`${id}-name`} className="stl-label">
+          Your name <span className="stl-optional">(optional)</span>
         </label>
         <input
           id={`${id}-name`}
-          className="upk-input"
+          className="stl-input"
           autoComplete="name"
           value={name}
           disabled={busy}
@@ -113,13 +113,13 @@ export function UtrForm({ onSubmit, disabled, className }: UtrFormProps) {
         />
       </div>
       {serverError && (
-        <p className="upk-error upk-error--box" role="alert">
+        <p className="stl-error stl-error--box" role="alert">
           {serverError}
         </p>
       )}
       <button
         type="submit"
-        className="upk-button upk-button--primary upk-button--block"
+        className="stl-button stl-button--primary stl-button--block"
         disabled={busy}
       >
         {submitting ? 'Submitting…' : 'Submit UTR'}

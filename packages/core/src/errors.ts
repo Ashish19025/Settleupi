@@ -1,10 +1,10 @@
 /**
- * Every error UPIKit raises on purpose is a `UpiKitError` with a stable `code`.
+ * Every error SettleUPI raises on purpose is a `SettleUpiError` with a stable `code`.
  * The server turns it into `{ error: { code, message, details } }` with the matching
- * HTTP status, and the client turns that JSON back into a `UpiKitError`, so the same
+ * HTTP status, and the client turns that JSON back into a `SettleUpiError`, so the same
  * `code` can be checked on both sides of the wire.
  */
-export type UpiKitErrorCode =
+export type SettleUpiErrorCode =
   | 'VALIDATION_ERROR'
   | 'NOT_FOUND'
   | 'INVALID_TRANSITION'
@@ -17,7 +17,7 @@ export type UpiKitErrorCode =
   | 'NETWORK_ERROR'
   | 'INTERNAL_ERROR';
 
-export const ERROR_HTTP_STATUS: Readonly<Record<UpiKitErrorCode, number>> = {
+export const ERROR_HTTP_STATUS: Readonly<Record<SettleUpiErrorCode, number>> = {
   VALIDATION_ERROR: 400,
   NOT_FOUND: 404,
   INVALID_TRANSITION: 409,
@@ -31,22 +31,22 @@ export const ERROR_HTTP_STATUS: Readonly<Record<UpiKitErrorCode, number>> = {
   INTERNAL_ERROR: 500,
 };
 
-export interface UpiKitErrorBody {
+export interface SettleUpiErrorBody {
   error: {
-    code: UpiKitErrorCode;
+    code: SettleUpiErrorCode;
     message: string;
     details?: unknown;
   };
 }
 
-export class UpiKitError extends Error {
-  readonly code: UpiKitErrorCode;
+export class SettleUpiError extends Error {
+  readonly code: SettleUpiErrorCode;
   readonly status: number;
   readonly details?: unknown;
 
-  constructor(code: UpiKitErrorCode, message: string, details?: unknown) {
+  constructor(code: SettleUpiErrorCode, message: string, details?: unknown) {
     super(message);
-    this.name = 'UpiKitError';
+    this.name = 'SettleUpiError';
     this.code = code;
     this.status = ERROR_HTTP_STATUS[code];
     if (details !== undefined) this.details = details;
@@ -54,25 +54,25 @@ export class UpiKitError extends Error {
     Object.setPrototypeOf(this, new.target.prototype);
   }
 
-  toJSON(): UpiKitErrorBody {
-    const body: UpiKitErrorBody = { error: { code: this.code, message: this.message } };
+  toJSON(): SettleUpiErrorBody {
+    const body: SettleUpiErrorBody = { error: { code: this.code, message: this.message } };
     if (this.details !== undefined) body.error.details = this.details;
     return body;
   }
 }
 
-export function isUpiKitError(value: unknown): value is UpiKitError {
+export function isSettleUpiError(value: unknown): value is SettleUpiError {
   return (
-    value instanceof UpiKitError ||
+    value instanceof SettleUpiError ||
     (typeof value === 'object' &&
       value !== null &&
-      (value as { name?: unknown }).name === 'UpiKitError' &&
+      (value as { name?: unknown }).name === 'SettleUpiError' &&
       typeof (value as { code?: unknown }).code === 'string')
   );
 }
 
 const KNOWN_CODES = new Set(Object.keys(ERROR_HTTP_STATUS));
 
-export function isUpiKitErrorCode(value: unknown): value is UpiKitErrorCode {
+export function isSettleUpiErrorCode(value: unknown): value is SettleUpiErrorCode {
   return typeof value === 'string' && KNOWN_CODES.has(value);
 }

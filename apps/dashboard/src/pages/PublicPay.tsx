@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { UpiCheckout } from '@upikit/react';
+import { UpiCheckout } from '@settleupi/react';
 import { API_BASE } from '../api';
 import { BrandName } from '../components/Brand';
 

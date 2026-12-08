@@ -15,7 +15,7 @@ it('shows details and completes the UTR flow', async () => {
 
   expect(await screen.findByText('Test Shop')).toBeTruthy();
   expect(screen.getByText('₹499')).toBeTruthy();
-  expect(screen.getByText(/UPK-123/)).toBeTruthy();
+  expect(screen.getByText(/STL-123/)).toBeTruthy();
   expect(screen.getByText('Google Pay')).toBeTruthy();
   expect(screen.getByTestId('upi-qr')).toBeTruthy();
   expect(screen.getByText('shop@okaxis')).toBeTruthy();

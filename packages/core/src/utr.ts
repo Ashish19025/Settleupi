@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /**
  * The UTR (Unique Transaction Reference) is the 12-digit number every UPI app shows
@@ -21,7 +21,7 @@ export function isValidUtr(input: unknown): input is string {
 
 export function assertUtr(input: unknown): string {
   if (!isValidUtr(input)) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       'UTR must be the 12-digit number shown in your UPI app after paying.',
     );

@@ -1,27 +1,27 @@
-# UPIKit — full stack on one machine: Postgres + API + dashboard.
+# SettleUPI — full stack on one machine: Postgres + API + dashboard.
 #
 #   cp .env.example .env      # then set ADMIN_PASSWORD and SESSION_SECRET
 #   docker compose up --build -d
 #   open http://localhost:8080
 #
 # Every port is bound to 127.0.0.1 so nothing is reachable from your network by
-# accident. This file is for running UPIKit locally; see docs/architecture.md
+# accident. This file is for running SettleUPI locally; see docs/architecture.md
 # before putting it on a server.
 
-name: upikit
+name: settleupi
 
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: upikit
-      POSTGRES_USER: upikit
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-upikit-local-only}
+      POSTGRES_DB: settleupi
+      POSTGRES_USER: settleupi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-settleupi-local-only}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U upikit -d upikit']
+      test: ['CMD-SHELL', 'pg_isready -U settleupi -d settleupi']
       interval: 5s
       timeout: 3s
       retries: 20
@@ -39,7 +39,7 @@ services:
         condition: service_healthy
     environment:
       PORT: 4000
-      DATABASE_URL: postgres://upikit:${POSTGRES_PASSWORD:-upikit-local-only}@db:5432/upikit
+      DATABASE_URL: postgres://settleupi:${POSTGRES_PASSWORD:-settleupi-local-only}@db:5432/settleupi
       # Required. Compose refuses to start without them instead of using a weak default.
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env (min 8 characters)}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env (min 32 characters)}

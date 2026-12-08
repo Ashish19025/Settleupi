@@ -9,7 +9,7 @@ export default defineConfig({
   clean: true,
   target: 'es2020',
   external: ['react', 'react-dom', 'react/jsx-runtime'],
-  // The stylesheet is plain CSS, shipped as-is at `@upikit/react/styles.css`.
+  // The stylesheet is plain CSS, shipped as-is at `@settleupi/react/styles.css`.
   onSuccess: async () => {
     copyFileSync('src/styles.css', 'dist/styles.css');
   },

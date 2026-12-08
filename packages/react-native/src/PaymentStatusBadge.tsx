@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { STATUS_LABELS, type PaymentStatus } from '@upikit/core';
+import { STATUS_LABELS, type PaymentStatus } from '@settleupi/core';
 import { useUpiTheme, type UpiTheme } from './theme';
 
 export interface PaymentStatusBadgeProps {

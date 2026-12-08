@@ -74,7 +74,7 @@ describe('UTR', () => {
 describe('references and slugs', () => {
   it('generates prefixed Crockford references', () => {
     const ref = generateReference();
-    expect(ref).toMatch(/^UPK[0-9A-HJKMNP-TV-Z]{9}$/);
+    expect(ref).toMatch(/^STL[0-9A-HJKMNP-TV-Z]{9}$/);
     expect(isValidReference(ref)).toBe(true);
     expect(generateReference('INV', 6)).toMatch(/^INV[0-9A-Z]{6}$/);
   });

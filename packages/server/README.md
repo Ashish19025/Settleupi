@@ -1,8 +1,8 @@
-# @upikit/server
+# @settleupi/server
 
-Express router, business rules and storage (PostgreSQL or in-memory) for [UPIKit](../../README.md).
+Express router, business rules and storage (PostgreSQL or in-memory) for [SettleUPI](../../README.md).
 
-UPIKit collects and reconciles UPI payments **without ever moving money**. A payer pays your own
+SettleUPI collects and reconciles UPI payments **without ever moving money**. A payer pays your own
 UPI ID from their UPI app, types the 12-digit UTR, and you approve it, either by hand or by
 uploading a bank-statement CSV that matches UTRs automatically. There are no payouts and nothing
 here is a payment gateway.
@@ -10,7 +10,7 @@ here is a payment gateway.
 ## Install
 
 ```bash
-npm install @upikit/server @upikit/core express pg
+npm install @settleupi/server @settleupi/core express pg
 ```
 
 `pg` is optional if you only use the in-memory store.
@@ -20,7 +20,7 @@ npm install @upikit/server @upikit/core express pg
 ```ts
 import express from 'express';
 import pg from 'pg';
-import { PostgresStore, UpiCollect, createUpiRouter, migrate } from '@upikit/server';
+import { PostgresStore, UpiCollect, createUpiRouter, migrate } from '@settleupi/server';
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 await migrate(pool); // idempotent: safe on every boot
@@ -40,7 +40,7 @@ app.use(
         res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Sign in first.' } });
         return;
       }
-      (req as { upikitActor?: string }).upikitActor = 'owner';
+      (req as { settleupiActor?: string }).settleupiActor = 'owner';
       next();
     },
   }),
@@ -49,7 +49,7 @@ setInterval(() => void collect.expireStale(), 5 * 60_000).unref();
 app.listen(4000);
 ```
 
-The matching typed client lives in `@upikit/core` (`createUpiClient`).
+The matching typed client lives in `@settleupi/core` (`createUpiClient`).
 
 ## The service: `UpiCollect`
 
@@ -58,7 +58,7 @@ The matching typed client lives in `@upikit/core` (`createUpiClient`).
 | `store`                | A `UpiStore` (`PostgresStore`, `MemoryStore`, or your own).                  |
 | `payee`                | `{ vpa, name, merchantCode? }` or a function returning it (read per create). |
 | `defaultExpiryMinutes` | Default `2880` (48 h). `0` or `null` = links never expire.                   |
-| `referencePrefix`      | Up to 6 letters/digits. Default `UPK`.                                       |
+| `referencePrefix`      | Up to 6 letters/digits. Default `STL`.                                       |
 | `now`                  | Clock, for tests.                                                            |
 
 Methods: `createPayment`, `getPayment`, `getPublicPayment`, `listPayments`, `submitUtr`,
@@ -90,7 +90,7 @@ new PostgresStore(pool); // pg.Pool, run migrate(pool) first
 
 SQL lives in [`migrations/`](./migrations) and ships with the package. `migrate(pool)` applies
 files in order inside one transaction guarded by an advisory lock, and records them in
-`upikit_migrations`, so several instances can boot together. Add your own app migrations with
+`settleupi_migrations`, so several instances can boot together. Add your own app migrations with
 `migrate(pool, { directory, scope: 'myapp' })`.
 
 Concurrency is handled in the database, not in application code:
@@ -145,7 +145,7 @@ generic `500 INTERNAL_ERROR` (logged, never leaked).
   `authenticate` identifies an actor (it fails closed with 401).
 - The `/public/*` routes are open by design. **Rate-limit them** (for example with
   `express-rate-limit`), especially the UTR submission.
-- UPIKit **never verifies money by itself.** A UTR is a payer's claim. Approval is a human decision
+- SettleUPI **never verifies money by itself.** A UTR is a payer's claim. Approval is a human decision
   or a match against a bank statement you uploaded. Check your bank before shipping goods.
 - Public responses never include the internal id, customer contact, metadata or the UTR.
 - All SQL is parameterised. Request bodies are size-limited (32 KB; 3 MB for `/reconcile`, whose CSV may be up to 2 MB) and
@@ -154,14 +154,14 @@ generic `500 INTERNAL_ERROR` (logged, never leaked).
 ## Testing
 
 ```bash
-npm test -w @upikit/server                      # memory store + HTTP (no database needed)
-docker run -d --rm --name upikit-pg-test -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:16-alpine
-DATABASE_URL=postgres://postgres:test@localhost:55432/postgres npm test -w @upikit/server
-docker stop upikit-pg-test
+npm test -w @settleupi/server                      # memory store + HTTP (no database needed)
+docker run -d --rm --name settleupi-pg-test -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:16-alpine
+DATABASE_URL=postgres://postgres:test@localhost:55432/postgres npm test -w @settleupi/server
+docker stop settleupi-pg-test
 ```
 
 The PostgreSQL tests run the same store contract as the memory store, plus parallel-approval and
-duplicate-UTR races. They are skipped unless `DATABASE_URL` is set, and they TRUNCATE the UPIKit
+duplicate-UTR races. They are skipped unless `DATABASE_URL` is set, and they TRUNCATE the SettleUPI
 tables, so only point them at a throwaway database.
 
 ## License

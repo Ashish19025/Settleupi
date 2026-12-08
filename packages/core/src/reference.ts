@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /** Crockford base32: no I, L, O or U, so a reference read out over the phone is unambiguous. */
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -7,7 +7,7 @@ function randomBytes(count: number): Uint8Array {
   const cryptoObj = (globalThis as { crypto?: { getRandomValues?: (a: Uint8Array) => Uint8Array } })
     .crypto;
   if (!cryptoObj?.getRandomValues) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'INTERNAL_ERROR',
       'No secure random source (globalThis.crypto.getRandomValues). Use Node 20+ or a modern browser.',
     );
@@ -24,12 +24,12 @@ function randomBase32(length: number): string {
 }
 
 /**
- * Short human-readable payment reference such as `UPK7F3K2Q9MA`. Sent as the UPI
+ * Short human-readable payment reference such as `STL7F3K2Q9MA`. Sent as the UPI
  * note so it often shows up in the bank narration, which reconciliation can use.
  */
-export function generateReference(prefix = 'UPK', length = 9): string {
+export function generateReference(prefix = 'STL', length = 9): string {
   if (!/^[A-Z0-9]{0,6}$/.test(prefix)) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       'Reference prefix must be up to 6 letters or digits.',
     );

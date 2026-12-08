@@ -1,8 +1,8 @@
 {
-  "name": "@upikit/api",
+  "name": "@settleupi/api",
   "version": "0.1.0",
   "private": true,
-  "description": "Example UPIKit API: Express + Postgres, single-merchant admin login, ready for Docker.",
+  "description": "Example SettleUPI API: Express + Postgres, single-merchant admin login, ready for Docker.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -14,8 +14,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@upikit/core": "^0.1.0",
-    "@upikit/server": "^0.1.0",
+    "@settleupi/core": "^0.1.0",
+    "@settleupi/server": "^0.1.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",

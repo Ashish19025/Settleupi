@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { UPI_APPS, buildAppUri } from '@upikit/core';
+import { UPI_APPS, buildAppUri } from '@settleupi/core';
 
 export type UpiPayApp = 'any' | 'gpay' | 'phonepe' | 'paytm';
 
@@ -23,7 +23,7 @@ export function UpiPayButton({ uri, app = 'any', children, className }: UpiPayBu
   const label = children ?? (info ? `Pay with ${info.name}` : 'Pay with UPI app');
   return (
     <a
-      className={`upk-button ${app === 'any' ? 'upk-button--primary' : 'upk-button--secondary'}${className ? ` ${className}` : ''}`}
+      className={`stl-button ${app === 'any' ? 'stl-button--primary' : 'stl-button--secondary'}${className ? ` ${className}` : ''}`}
       href={href}
       data-app={app}
     >

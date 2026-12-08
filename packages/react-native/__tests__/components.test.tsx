@@ -1,6 +1,6 @@
 import { Linking } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { PAYMENT_STATUSES, STATUS_LABELS } from '@upikit/core';
+import { PAYMENT_STATUSES, STATUS_LABELS } from '@settleupi/core';
 import {
   PaymentStatusBadge,
   UpiAppPicker,

@@ -1,7 +1,7 @@
 import { AppState } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
 import { useUpiPayment } from '../src';
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 import { makeClient, makePayment } from './helpers';
 
 type Listener = (s: string) => void;
@@ -91,7 +91,7 @@ it('keeps retrying after a failed first load, but stops on NOT_FOUND', async () 
   expect(result.current.payment?.status).toBe('created');
 
   const missing = makeClient();
-  missing.client.getPublicPayment.mockRejectedValue(new UpiKitError('NOT_FOUND', 'gone'));
+  missing.client.getPublicPayment.mockRejectedValue(new SettleUpiError('NOT_FOUND', 'gone'));
   const gone = await renderHook(() =>
     useUpiPayment('nope', { client: missing.client, pollMs: 1000 }),
   );

@@ -1,5 +1,5 @@
-import type { Payment, PaymentEvent } from '@upikit/core';
-import { UpiKitError } from '@upikit/core';
+import type { Payment, PaymentEvent } from '@settleupi/core';
+import { SettleUpiError } from '@settleupi/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { UpiStore } from '../src/store';
 
@@ -11,7 +11,7 @@ export function samplePayment(over: Partial<Payment> = {}): Payment {
   return {
     id: `id-${n}`,
     slug: `slug${n}abcdefgh`,
-    reference: `UPK${n}`,
+    reference: `STL${n}`,
     amountPaise: 49_900,
     currency: 'INR',
     payeeVpa: 'asha.stores@okaxis',
@@ -52,8 +52,8 @@ async function expectCode(promise: Promise<unknown>, code: string): Promise<void
     () => null,
     (e: unknown) => e,
   );
-  expect(err).toBeInstanceOf(UpiKitError);
-  expect((err as UpiKitError).code).toBe(code);
+  expect(err).toBeInstanceOf(SettleUpiError);
+  expect((err as SettleUpiError).code).toBe(code);
 }
 
 /** Runs the same behavioural suite against every UpiStore implementation. */

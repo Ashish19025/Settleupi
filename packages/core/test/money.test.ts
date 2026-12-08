@@ -5,7 +5,7 @@ import {
   formatInr,
   paiseToAmountString,
   toPaise,
-  UpiKitError,
+  SettleUpiError,
 } from '../src';
 
 describe('toPaise', () => {
@@ -24,7 +24,7 @@ describe('toPaise', () => {
   });
 
   it.each(['', 'abc', '-5', '1.234', '1e3', '1.2.3', '₹'])('rejects %p', (input) => {
-    expect(() => toPaise(input)).toThrow(UpiKitError);
+    expect(() => toPaise(input)).toThrow(SettleUpiError);
   });
 
   it('rejects non-finite numbers', () => {

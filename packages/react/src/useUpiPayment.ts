@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isUpiKitError } from '@upikit/core';
-import type { PublicPayment, UpiClient } from '@upikit/core';
+import { isSettleUpiError } from '@settleupi/core';
+import type { PublicPayment, UpiClient } from '@settleupi/core';
 
 export interface UseUpiPaymentOptions {
   client: UpiClient;
@@ -69,7 +69,7 @@ export function useUpiPayment(slug: string, options: UseUpiPaymentOptions): UseU
         setError(null);
       } catch (err) {
         if (cancelled) return;
-        if (isUpiKitError(err) && err.code === 'NOT_FOUND') gone = true;
+        if (isSettleUpiError(err) && err.code === 'NOT_FOUND') gone = true;
         setError(err instanceof Error ? err : new Error(String(err)));
       } finally {
         if (!cancelled) {

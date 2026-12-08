@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { UpiKitError, qrMatrix } from '@upikit/core';
+import { SettleUpiError, qrMatrix } from '@settleupi/core';
 import { PaymentStatusBadge, UpiPayButton, UpiQrCode, UtrForm } from '../src';
 
 const URI = 'upi://pay?pa=asha%40okaxis&pn=Asha&am=10.00&cu=INR';
@@ -15,7 +15,7 @@ describe('PaymentStatusBadge', () => {
     ['expired', 'Expired'],
   ] as const)('labels %s as "%s"', (status, label) => {
     render(<PaymentStatusBadge status={status} />);
-    expect(screen.getByText(label).className).toContain(`upk-badge--${status}`);
+    expect(screen.getByText(label).className).toContain(`stl-badge--${status}`);
   });
 });
 
@@ -123,7 +123,7 @@ describe('UtrForm', () => {
   });
 
   it('turns UTR_ALREADY_USED into friendly text', async () => {
-    const onSubmit = vi.fn().mockRejectedValue(new UpiKitError('UTR_ALREADY_USED', 'dup'));
+    const onSubmit = vi.fn().mockRejectedValue(new SettleUpiError('UTR_ALREADY_USED', 'dup'));
     render(<UtrForm onSubmit={onSubmit} />);
     fireEvent.change(utrInput(), { target: { value: '412345678901' } });
     fireEvent.click(screen.getByRole('button', { name: 'Submit UTR' }));
@@ -133,7 +133,7 @@ describe('UtrForm', () => {
   it('shows other server messages and unknown errors', async () => {
     const onSubmit = vi
       .fn()
-      .mockRejectedValueOnce(new UpiKitError('PAYMENT_EXPIRED', 'x'))
+      .mockRejectedValueOnce(new SettleUpiError('PAYMENT_EXPIRED', 'x'))
       .mockRejectedValueOnce(new Error('boom'));
     render(<UtrForm onSubmit={onSubmit} />);
     fireEvent.change(utrInput(), { target: { value: '412345678901' } });

@@ -1,5 +1,5 @@
 {
-  "name": "@upikit/react-native",
+  "name": "@settleupi/react-native",
   "version": "0.1.0",
   "description": "Ready-made React Native components for UPI checkout: open GPay/PhonePe/Paytm, QR code, UTR form and status badge. Works with Expo and bare React Native.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@upikit/core": "^0.1.0"
+    "@settleupi/core": "^0.1.0"
   },
   "peerDependencies": {
     "react": ">=18.2.0",

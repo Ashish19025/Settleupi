@@ -3,10 +3,10 @@ import {
   createUpiClient,
   effectiveStatus,
   formatInr,
-  isUpiKitError,
+  isSettleUpiError,
   type PaymentStatus,
   type UpiClient,
-} from '@upikit/core';
+} from '@settleupi/core';
 import { CopyButton } from './CopyButton';
 import { PaymentStatusBadge } from './PaymentStatusBadge';
 import { UpiPayButton } from './UpiPayButton';
@@ -63,23 +63,23 @@ export function UpiCheckout(props: UpiCheckoutProps) {
     }
   }, [status]);
 
-  const root = `upk-root upk-checkout${className ? ` ${className}` : ''}`;
+  const root = `stl-root stl-checkout${className ? ` ${className}` : ''}`;
 
   if (!payment || !status) {
     if (loading) {
       return (
         <section className={root} aria-busy="true" aria-label="Loading payment">
-          <div className="upk-skeleton upk-skeleton--title" />
-          <div className="upk-skeleton upk-skeleton--amount" />
-          <div className="upk-skeleton upk-skeleton--qr" />
+          <div className="stl-skeleton stl-skeleton--title" />
+          <div className="stl-skeleton stl-skeleton--amount" />
+          <div className="stl-skeleton stl-skeleton--qr" />
         </section>
       );
     }
-    const notFound = isUpiKitError(error) && error.code === 'NOT_FOUND';
+    const notFound = isSettleUpiError(error) && error.code === 'NOT_FOUND';
     return (
       <section className={root}>
-        <div className="upk-notice upk-notice--error" role="alert">
-          <h2 className="upk-notice__title">
+        <div className="stl-notice stl-notice--error" role="alert">
+          <h2 className="stl-notice__title">
             {notFound ? "This payment link isn't valid" : "Couldn't load this payment"}
           </h2>
           <p>
@@ -90,7 +90,7 @@ export function UpiCheckout(props: UpiCheckoutProps) {
           {!notFound && (
             <button
               type="button"
-              className="upk-button upk-button--secondary"
+              className="stl-button stl-button--secondary"
               onClick={() => void refresh()}
             >
               Try again
@@ -106,23 +106,23 @@ export function UpiCheckout(props: UpiCheckoutProps) {
 
   return (
     <section className={root} aria-label={`Payment to ${payment.payeeName}`}>
-      <header className="upk-checkout__header">
-        <p className="upk-checkout__payee">
+      <header className="stl-checkout__header">
+        <p className="stl-checkout__payee">
           Pay <strong>{payment.payeeName}</strong>
         </p>
         <PaymentStatusBadge status={status} />
       </header>
-      <p className="upk-checkout__amount" aria-label={`Amount ${amount}`}>
+      <p className="stl-checkout__amount" aria-label={`Amount ${amount}`}>
         {amount}
       </p>
-      <p className="upk-checkout__meta">
+      <p className="stl-checkout__meta">
         {payment.note ? <span>{payment.note} · </span> : null}
         <span>Ref {payment.reference}</span>
       </p>
 
       {status === 'approved' && (
-        <div className="upk-notice upk-notice--success" role="status">
-          <h2 className="upk-notice__title">Payment received</h2>
+        <div className="stl-notice stl-notice--success" role="status">
+          <h2 className="stl-notice__title">Payment received</h2>
           <p>
             {payment.payeeName} has confirmed your payment of {amount}. Thank you!
           </p>
@@ -130,8 +130,8 @@ export function UpiCheckout(props: UpiCheckoutProps) {
       )}
 
       {status === 'submitted' && (
-        <div className="upk-notice upk-notice--info" role="status">
-          <h2 className="upk-notice__title">We&apos;ve received your UTR</h2>
+        <div className="stl-notice stl-notice--info" role="status">
+          <h2 className="stl-notice__title">We&apos;ve received your UTR</h2>
           <p>
             The merchant will confirm shortly. You can keep this page open; it updates by itself.
           </p>
@@ -139,23 +139,23 @@ export function UpiCheckout(props: UpiCheckoutProps) {
       )}
 
       {closed && (
-        <div className="upk-notice upk-notice--error" role="status">
-          <h2 className="upk-notice__title">{closed.title}</h2>
+        <div className="stl-notice stl-notice--error" role="status">
+          <h2 className="stl-notice__title">{closed.title}</h2>
           <p>{closed.body}</p>
         </div>
       )}
 
       {status === 'created' && (
         <>
-          <div className="upk-checkout__qr">
+          <div className="stl-checkout__qr">
             <UpiQrCode value={payment.upiUri} />
-            <p className="upk-hint upk-desktop-hint">
+            <p className="stl-hint stl-desktop-hint">
               Scan with any UPI app (GPay, PhonePe, Paytm, BHIM…)
             </p>
           </div>
-          <div className="upk-pay-actions">
-            <UpiPayButton uri={payment.upiUri} className="upk-button--block" />
-            <div className="upk-pay-actions__apps">
+          <div className="stl-pay-actions">
+            <UpiPayButton uri={payment.upiUri} className="stl-button--block" />
+            <div className="stl-pay-actions__apps">
               <UpiPayButton uri={payment.upiUri} app="gpay">
                 GPay
               </UpiPayButton>
@@ -167,17 +167,17 @@ export function UpiCheckout(props: UpiCheckoutProps) {
               </UpiPayButton>
             </div>
           </div>
-          <div className="upk-checkout__vpa">
+          <div className="stl-checkout__vpa">
             <span>
               UPI ID <code>{payment.payeeVpa}</code>
             </span>
             <CopyButton text={payment.payeeVpa}>Copy UPI ID</CopyButton>
           </div>
 
-          <div className="upk-divider">
+          <div className="stl-divider">
             <span>After paying</span>
           </div>
-          <h2 className="upk-checkout__step">Enter your UTR</h2>
+          <h2 className="stl-checkout__step">Enter your UTR</h2>
           <UtrForm onSubmit={submitUtr} />
         </>
       )}

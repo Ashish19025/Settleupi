@@ -1,7 +1,7 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /**
- * All money in UPIKit is an integer number of paise (₹1 = 100 paise).
+ * All money in SettleUPI is an integer number of paise (₹1 = 100 paise).
  * Floats never touch an amount: 0.1 + 0.2 bugs are how payment systems lose money.
  */
 
@@ -24,14 +24,14 @@ export function toPaise(value: string | number): number {
   let text: string;
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) {
-      throw new UpiKitError('VALIDATION_ERROR', 'Amount must be a finite number.');
+      throw new SettleUpiError('VALIDATION_ERROR', 'Amount must be a finite number.');
     }
     // String(999.99) is "999.99"; String(1e21) is "1e+21", which the pattern rejects.
     text = String(value);
   } else if (typeof value === 'string') {
     text = value;
   } else {
-    throw new UpiKitError('VALIDATION_ERROR', 'Amount must be a string or a number.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Amount must be a string or a number.');
   }
 
   const cleaned = text
@@ -41,7 +41,7 @@ export function toPaise(value: string | number): number {
     .replace(/[,\s]/g, '');
   const match = RUPEE_PATTERN.exec(cleaned);
   if (!match) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       `"${text}" is not a valid amount. Use rupees with at most two decimals, e.g. 999 or 999.50.`,
     );
@@ -49,7 +49,7 @@ export function toPaise(value: string | number): number {
   const rupees = match[1] ?? '0';
   const fraction = (match[2] ?? '').padEnd(2, '0');
   if (rupees.length > 13) {
-    throw new UpiKitError('VALIDATION_ERROR', 'Amount is too large.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Amount is too large.');
   }
   return Number(rupees) * 100 + Number(fraction);
 }
@@ -67,10 +67,10 @@ export function assertAmountPaise(
   const min = limits.min ?? MIN_AMOUNT_PAISE;
   const max = limits.max ?? DEFAULT_MAX_AMOUNT_PAISE;
   if (typeof paise !== 'number' || !Number.isSafeInteger(paise)) {
-    throw new UpiKitError('VALIDATION_ERROR', 'Amount must be a whole number of paise.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Amount must be a whole number of paise.');
   }
   if (paise < min || paise > max) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       `Amount must be between ${formatInr(min)} and ${formatInr(max)}.`,
       { min, max, received: paise },
@@ -81,7 +81,7 @@ export function assertAmountPaise(
 /** "999.00" — the exact format the `am` field of a UPI link expects. */
 export function paiseToAmountString(paise: number): string {
   if (!Number.isSafeInteger(paise) || paise < 0) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       'Amount must be a non-negative whole number of paise.',
     );

@@ -1,5 +1,5 @@
-import { UpiKitError } from '@upikit/core';
-import type { Payment, PaymentEvent, PaymentStatus, Stats } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
+import type { Payment, PaymentEvent, PaymentStatus, Stats } from '@settleupi/core';
 import {
   buildLast7Days,
   compareNewestFirst,
@@ -28,12 +28,12 @@ export class MemoryStore implements UpiStore {
   async insert(payment: Payment, event: PaymentEvent): Promise<void> {
     for (const existing of this.payments.values()) {
       if (existing.id === payment.id)
-        throw new UpiKitError('CONFLICT', 'Payment id already exists.');
+        throw new SettleUpiError('CONFLICT', 'Payment id already exists.');
       if (existing.slug === payment.slug) {
-        throw new UpiKitError('CONFLICT', 'Payment slug already exists.', { field: 'slug' });
+        throw new SettleUpiError('CONFLICT', 'Payment slug already exists.', { field: 'slug' });
       }
       if (existing.reference === payment.reference) {
-        throw new UpiKitError('CONFLICT', 'Payment reference already exists.', {
+        throw new SettleUpiError('CONFLICT', 'Payment reference already exists.', {
           field: 'reference',
         });
       }
@@ -77,9 +77,9 @@ export class MemoryStore implements UpiStore {
     event: PaymentEvent,
   ): Promise<Payment> {
     const current = this.payments.get(id);
-    if (!current) throw new UpiKitError('NOT_FOUND', 'Payment not found.');
+    if (!current) throw new SettleUpiError('NOT_FOUND', 'Payment not found.');
     if (current.status !== expectedStatus) {
-      throw new UpiKitError(
+      throw new SettleUpiError(
         'CONFLICT',
         'The payment was changed by someone else. Reload and retry.',
       );
@@ -140,7 +140,7 @@ export class MemoryStore implements UpiStore {
     if (utr === null || !isLive(status)) return;
     for (const other of this.payments.values()) {
       if (other.id !== selfId && other.utr === utr && isLive(other.status)) {
-        throw new UpiKitError(
+        throw new SettleUpiError(
           'UTR_ALREADY_USED',
           'This UTR has already been used for another payment.',
         );

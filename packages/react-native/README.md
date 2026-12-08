@@ -1,13 +1,13 @@
-# @upikit/react-native
+# @settleupi/react-native
 
-Ready-made React Native UI for UPIKit's UPI collect and reconcile flow. The payer opens their own UPI app (GPay, PhonePe, Paytm...) or scans a QR, pays the merchant's UPI ID, then types the 12-digit UTR. UPIKit never moves money; the merchant approves the payment manually or by matching a bank-statement CSV.
+Ready-made React Native UI for SettleUPI's UPI collect and reconcile flow. The payer opens their own UPI app (GPay, PhonePe, Paytm...) or scans a QR, pays the merchant's UPI ID, then types the 12-digit UTR. SettleUPI never moves money; the merchant approves the payment manually or by matching a bank-statement CSV.
 
-Works with Expo and bare React Native. The API mirrors `@upikit/react`.
+Works with Expo and bare React Native. The API mirrors `@settleupi/react`.
 
 ## Install
 
 ```sh
-npm i @upikit/react-native @upikit/core react-native-svg
+npm i @settleupi/react-native @settleupi/core react-native-svg
 ```
 
 - **Expo:** `npx expo install react-native-svg`. Works in Expo Go for the UI; UPI apps only open on a real device.
@@ -43,7 +43,7 @@ See `examples/expo-checkout` for an Expo config plugin that adds the Android par
 
 ```tsx
 import { Clipboard, SafeAreaView } from 'react-native';
-import { UpiCheckout } from '@upikit/react-native';
+import { UpiCheckout } from '@settleupi/react-native';
 
 export default function Pay() {
   return (
@@ -63,15 +63,15 @@ export default function Pay() {
 
 ### `UpiCheckout`
 
-| Prop              | Type                        | Notes                                     |
-| ----------------- | --------------------------- | ----------------------------------------- |
-| `slug`            | `string`                    | Payment link slug (from `/pay/<slug>`).   |
-| `client`          | `UpiClient`                 | From `createUpiClient` in `@upikit/core`. |
-| `baseUrl`         | `string`                    | Used when no `client` is given.           |
-| `onStatusChange`  | `(status, payment) => void` | Fires on load and on every change.        |
-| `theme`           | `UpiThemeOverride`          | Partial theme.                            |
-| `copyToClipboard` | `(text: string) => void`    | Copy button is hidden without it.         |
-| `pollMs`          | `number`                    | Default 5000.                             |
+| Prop              | Type                        | Notes                                        |
+| ----------------- | --------------------------- | -------------------------------------------- |
+| `slug`            | `string`                    | Payment link slug (from `/pay/<slug>`).      |
+| `client`          | `UpiClient`                 | From `createUpiClient` in `@settleupi/core`. |
+| `baseUrl`         | `string`                    | Used when no `client` is given.              |
+| `onStatusChange`  | `(status, payment) => void` | Fires on load and on every change.           |
+| `theme`           | `UpiThemeOverride`          | Partial theme.                               |
+| `copyToClipboard` | `(text: string) => void`    | Copy button is hidden without it.            |
+| `pollMs`          | `number`                    | Default 5000.                                |
 
 ### `UpiQrCode`
 

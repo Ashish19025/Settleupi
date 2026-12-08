@@ -1,6 +1,6 @@
 import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 import { UpiCollect } from '../src/collect';
 import { migrate } from '../src/migrate';
 import { PostgresStore } from '../src/postgres-store';
@@ -21,26 +21,26 @@ describe.skipIf(!url)('PostgreSQL', () => {
     await pool.end();
   });
   beforeEach(async () => {
-    await pool.query('TRUNCATE upikit_payments CASCADE');
+    await pool.query('TRUNCATE settleupi_payments CASCADE');
   });
 
   it('migrate is idempotent and concurrency-safe', async () => {
     expect(await migrate(pool)).toEqual([]);
     const results = await Promise.all([migrate(pool), migrate(pool), migrate(pool)]);
     expect(results.flat()).toEqual([]);
-    const { rows } = await pool.query('SELECT name FROM upikit_migrations');
+    const { rows } = await pool.query('SELECT name FROM settleupi_migrations');
     expect(rows.map((r) => r.name)).toContain('server/001_init.sql');
   });
 
   it('CHECK constraints reject bad status and amounts', async () => {
-    const base = `INSERT INTO upikit_payments (id, slug, reference, amount_paise, payee_vpa, payee_name, status, created_at, updated_at)
+    const base = `INSERT INTO settleupi_payments (id, slug, reference, amount_paise, payee_vpa, payee_name, status, created_at, updated_at)
       VALUES ($1, $1, $1, $2, 'a@b', 'n', $3, now(), now())`;
     await expect(pool.query(base, ['c1', 100, 'bogus'])).rejects.toThrow();
     await expect(pool.query(base, ['c2', 0, 'created'])).rejects.toThrow();
   });
 
   storeContract('PostgresStore', async () => {
-    await pool.query('TRUNCATE upikit_payments CASCADE');
+    await pool.query('TRUNCATE settleupi_payments CASCADE');
     return new PostgresStore(pool);
   });
 
@@ -54,7 +54,7 @@ describe.skipIf(!url)('PostgreSQL', () => {
       ]);
       expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
       const failure = results.find((r) => r.status === 'rejected') as PromiseRejectedResult;
-      expect(failure.reason).toBeInstanceOf(UpiKitError);
+      expect(failure.reason).toBeInstanceOf(SettleUpiError);
       expect(['INVALID_TRANSITION', 'CONFLICT']).toContain(failure.reason.code);
       const { events } = await collect.getPayment(p.id);
       expect(events.filter((e) => e.type === 'approved')).toHaveLength(1);

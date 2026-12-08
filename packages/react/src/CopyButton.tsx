@@ -47,11 +47,11 @@ export function CopyButton({ text, children = 'Copy', className }: CopyButtonPro
   return (
     <button
       type="button"
-      className={`upk-button upk-button--ghost${className ? ` ${className}` : ''}`}
+      className={`stl-button stl-button--ghost${className ? ` ${className}` : ''}`}
       onClick={onClick}
     >
       {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : children}
-      <span className="upk-sr-only" role="status" aria-live="polite">
+      <span className="stl-sr-only" role="status" aria-live="polite">
         {state === 'copied' ? 'Copied to clipboard' : ''}
       </span>
     </button>

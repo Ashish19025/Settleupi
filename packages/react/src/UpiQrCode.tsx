@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { qrMatrix, qrPath } from '@upikit/core';
+import { qrMatrix, qrPath } from '@settleupi/core';
 
 export interface UpiQrCodeProps {
   /** Usually a `upi://pay?...` link. */
@@ -32,7 +32,7 @@ export function UpiQrCode({
 
   return (
     <svg
-      className={`upk-qr${className ? ` ${className}` : ''}`}
+      className={`stl-qr${className ? ` ${className}` : ''}`}
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}

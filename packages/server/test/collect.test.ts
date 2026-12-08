@@ -1,4 +1,4 @@
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 import { describe, expect, it } from 'vitest';
 import { UpiCollect } from '../src/collect';
 import { MemoryStore } from '../src/memory-store';
@@ -8,7 +8,7 @@ async function code(promise: Promise<unknown>): Promise<string> {
   try {
     await promise;
   } catch (e) {
-    if (e instanceof UpiKitError) return e.code;
+    if (e instanceof SettleUpiError) return e.code;
     throw e;
   }
   return 'NO_ERROR';
@@ -24,7 +24,7 @@ describe('createPayment', () => {
       payeeName: PAYEE.name,
       note: 'Order 7',
     });
-    expect(p.reference).toMatch(/^UPK/);
+    expect(p.reference).toMatch(/^STL/);
     const full = await collect.getPayment(p.id);
     expect(full.events).toHaveLength(1);
     expect(full.events[0]).toMatchObject({ type: 'created', actor: 'merchant-1' });
@@ -79,7 +79,7 @@ describe('createPayment', () => {
   it('cannot spoof the reserved merchant-code metadata key', async () => {
     const { collect } = makeCollect();
     const p = await collect.createPayment(
-      { amountPaise: 10_000, metadata: { 'upikit.merchantCode': '9999', a: 1 } },
+      { amountPaise: 10_000, metadata: { 'settleupi.merchantCode': '9999', a: 1 } },
       'm',
     );
     expect(p.metadata).toEqual({ a: 1 });

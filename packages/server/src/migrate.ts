@@ -49,17 +49,17 @@ export async function runMigrations(
   try {
     await client.query('BEGIN');
     await client.query('SELECT pg_advisory_xact_lock($1)', [LOCK_KEY]);
-    await client.query(`CREATE TABLE IF NOT EXISTS upikit_migrations (
+    await client.query(`CREATE TABLE IF NOT EXISTS settleupi_migrations (
       name       TEXT PRIMARY KEY,
       applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`);
-    const done = await client.query('SELECT name FROM upikit_migrations');
+    const done = await client.query('SELECT name FROM settleupi_migrations');
     const seen = new Set(done.rows.map((r) => r.name as string));
     for (const migration of migrations) {
       const key = `${scope}/${migration.name}`;
       if (seen.has(key)) continue;
       await client.query(migration.sql);
-      await client.query('INSERT INTO upikit_migrations (name) VALUES ($1)', [key]);
+      await client.query('INSERT INTO settleupi_migrations (name) VALUES ($1)', [key]);
       applied.push(key);
     }
     await client.query('COMMIT');
@@ -72,7 +72,7 @@ export async function runMigrations(
   }
 }
 
-/** Creates or upgrades the UPIKit tables. */
+/** Creates or upgrades the SettleUPI tables. */
 export async function migrate(pool: Pool, options: MigrateOptions = {}): Promise<string[]> {
   const migrations = await loadMigrations(options.directory ?? MIGRATIONS_DIR);
   return runMigrations(pool, migrations, options.scope);

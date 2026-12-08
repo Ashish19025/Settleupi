@@ -1,5 +1,5 @@
-import { UpiKitError, isPaymentStatus, qrSvg } from '@upikit/core';
-import type { CreatePaymentInput, PaymentStatus } from '@upikit/core';
+import { SettleUpiError, isPaymentStatus, qrSvg } from '@settleupi/core';
+import type { CreatePaymentInput, PaymentStatus } from '@settleupi/core';
 import { Router, json } from 'express';
 import type { Request, RequestHandler, Response } from 'express';
 import type { UpiCollect } from './collect';
@@ -7,16 +7,16 @@ import { upiErrorHandler } from './error-handler';
 import { invalid, isPlainObject } from './validation';
 
 /** A request your `authenticate` middleware has marked with the merchant's identity. */
-export type ActorRequest = Request & { upikitActor?: string };
+export type ActorRequest = Request & { settleupiActor?: string };
 
 export interface UpiRouterOptions {
   /**
    * Middleware that rejects unauthenticated requests (respond 401 or call `next(err)`),
-   * and otherwise sets `req.upikitActor` (or lets `getActor` find the user). Applied to
+   * and otherwise sets `req.settleupiActor` (or lets `getActor` find the user). Applied to
    * merchant routes only; the `/public/*` payer routes never see it.
    */
   authenticate: RequestHandler;
-  /** Who is acting, for the audit trail. Default: `req.upikitActor`. */
+  /** Who is acting, for the audit trail. Default: `req.settleupiActor`. */
   getActor?: (req: Request) => string | undefined;
   /** Body size limit for all JSON routes except `/reconcile`. Default `32kb`. */
   jsonLimit?: string | number;
@@ -61,12 +61,12 @@ const wrap =
   };
 
 /**
- * Builds the HTTP API the `@upikit/core` client talks to. Mount it anywhere:
+ * Builds the HTTP API the `@settleupi/core` client talks to. Mount it anywhere:
  * `app.use('/upi', createUpiRouter(collect, { authenticate }))`.
  */
 export function createUpiRouter(collect: UpiCollect, options: UpiRouterOptions): Router {
   const { authenticate } = options;
-  const getActor = options.getActor ?? ((req: Request) => (req as ActorRequest).upikitActor);
+  const getActor = options.getActor ?? ((req: Request) => (req as ActorRequest).settleupiActor);
   const small = json({ limit: options.jsonLimit ?? '32kb' });
   const large = json({ limit: options.reconcileLimit ?? '3mb' });
 
@@ -77,7 +77,7 @@ export function createUpiRouter(collect: UpiCollect, options: UpiRouterOptions):
     const actor = getActor(req);
     if (!actor) {
       // `authenticate` passed but identified nobody: a wiring mistake, so fail closed.
-      throw new UpiKitError('UNAUTHORIZED', 'Authentication required.');
+      throw new SettleUpiError('UNAUTHORIZED', 'Authentication required.');
     }
     return actor;
   };

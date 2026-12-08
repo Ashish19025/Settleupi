@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 import { toPaise } from './money';
 import { extractUtrCandidates, isValidUtr, normalizeUtr } from './utr';
 
@@ -199,12 +199,12 @@ function readMoney(cell: string | undefined): number {
 /**
  * Turns a bank-statement CSV into credit/debit lines.
  *
- * @throws UpiKitError VALIDATION_ERROR when no header row with a description column and
+ * @throws SettleUpiError VALIDATION_ERROR when no header row with a description column and
  *   a money column is found in the first 30 rows.
  */
 export function parseStatementCsv(text: string): ParsedStatement {
   if (typeof text !== 'string' || text.trim() === '') {
-    throw new UpiKitError('VALIDATION_ERROR', 'The statement file is empty.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'The statement file is empty.');
   }
   const records = parseCsvRecords(text, detectDelimiter(text));
   const rows = records.map((r) => r.cells);
@@ -220,7 +220,7 @@ export function parseStatementCsv(text: string): ParsedStatement {
     }
   }
   if (headerIndex === -1) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       'Could not find the header row. The file needs a description/narration column and a credit (or amount) column.',
     );

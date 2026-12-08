@@ -1,4 +1,4 @@
-import { UpiKitError, isUpiKitErrorCode } from './errors';
+import { SettleUpiError, isSettleUpiErrorCode } from './errors';
 import type { ReconcileReport } from './reconcile';
 import type { ParsedStatement } from './statement';
 import type {
@@ -13,7 +13,7 @@ import type {
 } from './types';
 
 /**
- * Typed HTTP client for a server that mounts `createUpiRouter` from `@upikit/server`.
+ * Typed HTTP client for a server that mounts `createUpiRouter` from `@settleupi/server`.
  * Works in browsers, React Native and Node 18+ (anything with `fetch`).
  */
 
@@ -66,7 +66,10 @@ export function createUpiClient(options: UpiClientOptions): UpiClient {
   const doFetch: FetchLike | undefined =
     options.fetch ?? (typeof fetch === 'function' ? fetch.bind(globalThis) : undefined);
   if (!doFetch) {
-    throw new UpiKitError('INTERNAL_ERROR', 'No fetch available. Pass `fetch` to createUpiClient.');
+    throw new SettleUpiError(
+      'INTERNAL_ERROR',
+      'No fetch available. Pass `fetch` to createUpiClient.',
+    );
   }
   const timeoutMs = options.timeoutMs ?? 15_000;
 
@@ -95,7 +98,7 @@ export function createUpiClient(options: UpiClientOptions): UpiClient {
       });
     } catch (err) {
       const aborted = (err as { name?: string })?.name === 'AbortError';
-      throw new UpiKitError(
+      throw new SettleUpiError(
         'NETWORK_ERROR',
         aborted ? 'The server took too long to answer.' : 'Could not reach the server.',
       );
@@ -117,8 +120,8 @@ export function createUpiClient(options: UpiClientOptions): UpiClient {
       const err = (
         json as { error?: { code?: unknown; message?: unknown; details?: unknown } } | null
       )?.error;
-      if (err && isUpiKitErrorCode(err.code)) {
-        throw new UpiKitError(err.code, String(err.message ?? 'Request failed.'), err.details);
+      if (err && isSettleUpiErrorCode(err.code)) {
+        throw new SettleUpiError(err.code, String(err.message ?? 'Request failed.'), err.details);
       }
       const code =
         response.status === 401
@@ -128,7 +131,7 @@ export function createUpiClient(options: UpiClientOptions): UpiClient {
             : response.status === 429
               ? 'RATE_LIMITED'
               : 'INTERNAL_ERROR';
-      throw new UpiKitError(code, `Request failed with status ${response.status}.`);
+      throw new SettleUpiError(code, `Request failed with status ${response.status}.`);
     }
     return json as T;
   }

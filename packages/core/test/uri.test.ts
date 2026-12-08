@@ -7,10 +7,10 @@ describe('buildUpiUri', () => {
       payeeVpa: 'Shop@OKAxis',
       payeeName: 'Asha Stores',
       amountPaise: 49900,
-      note: 'UPK7F3K2Q9MA',
+      note: 'STL7F3K2Q9MA',
     });
     expect(uri).toBe(
-      'upi://pay?pa=shop%40okaxis&pn=Asha%20Stores&am=499.00&cu=INR&tn=UPK7F3K2Q9MA',
+      'upi://pay?pa=shop%40okaxis&pn=Asha%20Stores&am=499.00&cu=INR&tn=STL7F3K2Q9MA',
     );
   });
 
@@ -25,7 +25,7 @@ describe('buildUpiUri', () => {
       payeeVpa: 'shop@okaxis',
       payeeName: 'Asha',
       amountPaise: 100,
-      reference: 'UPKABC',
+      reference: 'STLABC',
     });
     expect(uri).not.toContain('tr=');
     expect(uri).not.toContain('mc=');
@@ -36,11 +36,11 @@ describe('buildUpiUri', () => {
       payeeVpa: 'shop@okaxis',
       payeeName: 'Asha',
       amountPaise: 100,
-      reference: 'UPKABC',
+      reference: 'STLABC',
       merchantCode: '5411',
     });
     expect(uri).toContain('mc=5411');
-    expect(uri).toContain('tr=UPKABC');
+    expect(uri).toContain('tr=STLABC');
   });
 
   it('strips emoji and symbols that make apps decline', () => {

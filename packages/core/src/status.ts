@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /**
  * Payment lifecycle.
@@ -44,10 +44,14 @@ export function assertTransition(from: PaymentStatus, to: PaymentStatus): void {
   if (!canTransition(from, to)) {
     // "An approved/expired payment", "A created/submitted payment".
     const article = /^[aeiou]/.test(from) ? 'An' : 'A';
-    throw new UpiKitError('INVALID_TRANSITION', `${article} ${from} payment cannot become ${to}.`, {
-      from,
-      to,
-    });
+    throw new SettleUpiError(
+      'INVALID_TRANSITION',
+      `${article} ${from} payment cannot become ${to}.`,
+      {
+        from,
+        to,
+      },
+    );
   }
 }
 

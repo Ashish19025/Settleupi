@@ -11,7 +11,7 @@ impact you expect. You should hear back within a week.
 
 In scope:
 
-- `@upikit/core`, `@upikit/server`, `@upikit/react`, `@upikit/react-native`
+- `@settleupi/core`, `@settleupi/server`, `@settleupi/react`, `@settleupi/react-native`
 - the demo API (`apps/api`) and dashboard (`apps/dashboard`), including their
   Dockerfiles and `docker-compose.yml`
 
@@ -23,16 +23,16 @@ Especially interesting:
 - anything that makes the CSV reconcile approve a payment whose money did not arrive
 - injection through payment notes, names or statement files (SQL, HTML, SVG, CSV)
 
-## What UPIKit does and does not protect
+## What SettleUPI does and does not protect
 
-UPIKit **never verifies money by itself**. A payment is approved only when the
+SettleUPI **never verifies money by itself**. A payment is approved only when the
 merchant approves it, or when a bank statement the merchant uploaded contains a
 credit with the same UTR and the exact amount. A payer can type any 12-digit
 number; until it is matched, a UTR is a claim, not proof. See
 [docs/legal-note.md](docs/legal-note.md).
 
 The demo API uses a single admin password and HMAC-signed session tokens. That is
-fine for a self-hosted, single-merchant tool. If you embed `@upikit/server` in
+fine for a self-hosted, single-merchant tool. If you embed `@settleupi/server` in
 your own product, bring your own authentication — the router requires you to pass
 an `authenticate` middleware for every merchant route.
 

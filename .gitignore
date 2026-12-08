@@ -14,5 +14,5 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# Written by `npm run seed -w @upikit/api`; its references only match the database it seeded.
+# Written by `npm run seed -w @settleupi/api`; its references only match the database it seeded.
 apps/api/demo/

@@ -1,6 +1,6 @@
-# @upikit/core
+# @settleupi/core
 
-The framework-agnostic part of [UPIKit](../../README.md). It has no dependencies and runs in Node, browsers and React Native (Hermes). The server, React and React Native packages are all built on it.
+The framework-agnostic part of [SettleUPI](../../README.md). It has no dependencies and runs in Node, browsers and React Native (Hermes). The server, React and React Native packages are all built on it.
 
 It covers:
 
@@ -8,24 +8,24 @@ It covers:
 - UTR checks;
 - the payment status machine;
 - bank-statement parsing and reconciliation;
-- a typed HTTP client for the UPIKit router.
+- a typed HTTP client for the SettleUPI router.
 
-UPIKit never moves money and never confirms a payment by itself. The UTR a payer types is only a claim. A payment is approved when a person approves it, or when the same UTR shows up in your bank statement with the exact amount.
+SettleUPI never moves money and never confirms a payment by itself. The UTR a payer types is only a claim. A payment is approved when a person approves it, or when the same UTR shows up in your bank statement with the exact amount.
 
 ## Install
 
 ```sh
-npm install @upikit/core
+npm install @settleupi/core
 ```
 
 It ships both ESM and CommonJS, with TypeScript types.
 
 ## Money is always integer paise
 
-Every amount in UPIKit is a whole number of paise (₹1 = 100 paise). That avoids floating-point rounding errors.
+Every amount in SettleUPI is a whole number of paise (₹1 = 100 paise). That avoids floating-point rounding errors.
 
 ```ts
-import { toPaise, formatInr, paiseToAmountString, assertAmountPaise } from '@upikit/core';
+import { toPaise, formatInr, paiseToAmountString, assertAmountPaise } from '@settleupi/core';
 
 toPaise('499.50'); // 49950
 toPaise(1200); // 120000
@@ -41,15 +41,15 @@ assertAmountPaise(50); // throws VALIDATION_ERROR: the minimum is ₹1
 ## UPI links and QR codes
 
 ```ts
-import { buildUpiUri, buildAppUri, qrSvg } from '@upikit/core';
+import { buildUpiUri, buildAppUri, qrSvg } from '@settleupi/core';
 
 const uri = buildUpiUri({
   payeeVpa: 'demo.store@okaxis',
   payeeName: 'Demo Store',
   amountPaise: 49950,
-  note: 'Order UPKTH35W1ZEF',
+  note: 'Order STLTH35W1ZEF',
 });
-// upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.50&cu=INR&tn=Order%20UPKTH35W1ZEF
+// upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.50&cu=INR&tn=Order%20STLTH35W1ZEF
 
 buildAppUri('phonepe', uri); // the same link, opened in PhonePe
 const svg = qrSvg(uri, { size: 240, title: 'Scan to pay ₹499.50' }); // a standalone <svg> string
@@ -64,7 +64,7 @@ const svg = qrSvg(uri, { size: 240, title: 'Scan to pay ₹499.50' }); // a stan
 ## UTRs and UPI IDs
 
 ```ts
-import { isValidUtr, normalizeUtr, extractUtrCandidates, isValidVpa } from '@upikit/core';
+import { isValidUtr, normalizeUtr, extractUtrCandidates, isValidVpa } from '@settleupi/core';
 
 isValidUtr('4123 4567 8901'); // true (spaces and dashes are ignored)
 normalizeUtr('4123-4567-8901'); // "412345678901"
@@ -85,7 +85,7 @@ created ──▶ submitted ──▶ approved
 A `submitted` payment can't be cancelled or expire, because the payer may already have paid. Once it has a UTR, a person has to decide it.
 
 ```ts
-import { canTransition, assertTransition, effectiveStatus, STATUS_LABELS } from '@upikit/core';
+import { canTransition, assertTransition, effectiveStatus, STATUS_LABELS } from '@settleupi/core';
 
 canTransition('submitted', 'cancelled'); // false
 assertTransition('approved', 'rejected'); // throws INVALID_TRANSITION (409)
@@ -104,7 +104,7 @@ STATUS_LABELS.submitted; // "Payment to verify"
 `reconcile` then compares the credits with your payments.
 
 ```ts
-import { parseStatementCsv, reconcile } from '@upikit/core';
+import { parseStatementCsv, reconcile } from '@settleupi/core';
 
 const statement = parseStatementCsv(csvText);
 const report = reconcile(payments, statement.lines);
@@ -120,10 +120,10 @@ A payment counts as `matched` only when its UTR appears on a credit row with exa
 
 ## HTTP client
 
-This client talks to a server that mounts `createUpiRouter` from `@upikit/server`. It uses the global `fetch`, so it works in browsers, Node 18+ and React Native.
+This client talks to a server that mounts `createUpiRouter` from `@settleupi/server`. It uses the global `fetch`, so it works in browsers, Node 18+ and React Native.
 
 ```ts
-import { createUpiClient, isUpiKitError } from '@upikit/core';
+import { createUpiClient, isSettleUpiError } from '@settleupi/core';
 
 const client = createUpiClient({
   baseUrl: 'https://shop.example.com/api/upi',
@@ -135,7 +135,7 @@ const payment = await client.createPayment({ amountPaise: 49950, note: 'Order 10
 try {
   await client.submitUtr(payment.slug, { utr: '412345678901' });
 } catch (err) {
-  if (isUpiKitError(err) && err.code === 'UTR_ALREADY_USED') {
+  if (isSettleUpiError(err) && err.code === 'UTR_ALREADY_USED') {
     // show a friendly message
   }
 }
@@ -152,7 +152,7 @@ Requests time out after 15 seconds by default (`timeoutMs`).
 
 ## Errors
 
-Every failure is an `UpiKitError` with a stable `code`, an HTTP `status`, and optional `details`. Use `isUpiKitError(err)` to check for one. It works across bundles and after JSON transport, where `instanceof` would fail.
+Every failure is an `SettleUpiError` with a stable `code`, an HTTP `status`, and optional `details`. Use `isSettleUpiError(err)` to check for one. It works across bundles and after JSON transport, where `instanceof` would fail.
 
 | Code                 | HTTP |
 | -------------------- | ---- |

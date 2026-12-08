@@ -1,5 +1,5 @@
 # Build context is the repo root:
-#   docker build -f apps/dashboard/Dockerfile -t upikit-dashboard .
+#   docker build -f apps/dashboard/Dockerfile -t settleupi-dashboard .
 FROM node:22-alpine AS build
 WORKDIR /repo
 
@@ -16,9 +16,9 @@ RUN npm ci --ignore-scripts
 COPY packages/core packages/core
 COPY packages/react packages/react
 COPY apps/dashboard apps/dashboard
-RUN npm run build -w @upikit/core \
- && npm run build -w @upikit/react \
- && npm run build -w @upikit/dashboard
+RUN npm run build -w @settleupi/core \
+ && npm run build -w @settleupi/react \
+ && npm run build -w @settleupi/dashboard
 
 FROM nginx:1.27-alpine
 COPY apps/dashboard/nginx.conf /etc/nginx/conf.d/default.conf

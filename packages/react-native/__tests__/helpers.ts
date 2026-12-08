@@ -1,11 +1,11 @@
-import { UpiKitError, type PublicPayment, type UpiClient } from '@upikit/core';
+import { SettleUpiError, type PublicPayment, type UpiClient } from '@settleupi/core';
 
 export const URI = 'upi://pay?pa=shop%40okaxis&pn=Shop&am=499.00&cu=INR&tn=Order';
 
 export function makePayment(over: Partial<PublicPayment> = {}): PublicPayment {
   return {
     slug: 'abc',
-    reference: 'UPK-123',
+    reference: 'STL-123',
     amountPaise: 49900,
     currency: 'INR',
     payeeName: 'Test Shop',
@@ -35,4 +35,4 @@ export function makeClient(initial: PublicPayment = makePayment()) {
   return { client, set: (p: PublicPayment) => (current = p) };
 }
 
-export const utrUsed = () => new UpiKitError('UTR_ALREADY_USED', 'dup');
+export const utrUsed = () => new SettleUpiError('UTR_ALREADY_USED', 'dup');

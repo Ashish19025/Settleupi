@@ -1,5 +1,5 @@
-import { UpiKitError, assertVpa, sanitizeUpiText } from '@upikit/core';
-import type { Payee } from '@upikit/core';
+import { SettleUpiError, assertVpa, sanitizeUpiText } from '@settleupi/core';
+import type { Payee } from '@settleupi/core';
 import type { Pool } from 'pg';
 
 /** Merchant-editable settings. `defaultExpiryMinutes: 0` means links never expire. */
@@ -18,14 +18,14 @@ export interface SettingsStore {
 export const DEFAULT_EXPIRY_MINUTES = 2880;
 const MAX_EXPIRY_MINUTES = 525_600;
 
-function invalid(message: string, field: string): UpiKitError {
-  return new UpiKitError('VALIDATION_ERROR', message, { field });
+function invalid(message: string, field: string): SettleUpiError {
+  return new SettleUpiError('VALIDATION_ERROR', message, { field });
 }
 
 /** Validates a `PUT /settings` body with core's helpers. Unknown fields are ignored. */
 export function parseSettings(body: unknown): Settings {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
-    throw new UpiKitError('VALIDATION_ERROR', 'Request body must be a JSON object.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Request body must be a JSON object.');
   }
   const input = body as Record<string, unknown>;
 
@@ -84,7 +84,7 @@ export class PgSettingsStore implements SettingsStore {
   constructor(private readonly pool: Pool) {}
 
   async get(): Promise<Settings | null> {
-    const { rows } = await this.pool.query('SELECT value FROM upikit_settings WHERE key = $1', [
+    const { rows } = await this.pool.query('SELECT value FROM settleupi_settings WHERE key = $1', [
       KEY,
     ]);
     return (rows[0]?.value as Settings | undefined) ?? null;
@@ -92,7 +92,7 @@ export class PgSettingsStore implements SettingsStore {
 
   async set(settings: Settings): Promise<void> {
     await this.pool.query(
-      `INSERT INTO upikit_settings (key, value, updated_at) VALUES ($1, $2::jsonb, now())
+      `INSERT INTO settleupi_settings (key, value, updated_at) VALUES ($1, $2::jsonb, now())
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
       [KEY, JSON.stringify(settings)],
     );

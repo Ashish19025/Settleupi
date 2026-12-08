@@ -1,5 +1,11 @@
-import { UpiKitError } from '@upikit/core';
-import type { Payment, PaymentEvent, PaymentEventType, PaymentStatus, Stats } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
+import type {
+  Payment,
+  PaymentEvent,
+  PaymentEventType,
+  PaymentStatus,
+  Stats,
+} from '@settleupi/core';
 import type { Pool, PoolClient } from 'pg';
 import { buildLast7Days, emptyCounts, last7DaysStart } from './store';
 import type { ListFilter, PaymentPatch, UpiStore } from './store';
@@ -59,18 +65,18 @@ const PATCH_COLUMNS: Readonly<Record<keyof PaymentPatch, string>> = {
   updatedAt: 'updated_at',
 };
 
-const UTR_INDEX = 'upikit_payments_utr_active';
+const UTR_INDEX = 'settleupi_payments_utr_active';
 
 function mapDbError(err: unknown): never {
   const e = err as { code?: string; constraint?: string };
   if (e?.code === '23505') {
     if (e.constraint === UTR_INDEX) {
-      throw new UpiKitError(
+      throw new SettleUpiError(
         'UTR_ALREADY_USED',
         'This UTR has already been used for another payment.',
       );
     }
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'CONFLICT',
       'A payment with the same id, slug or reference already exists.',
       { constraint: e.constraint },
@@ -81,7 +87,7 @@ function mapDbError(err: unknown): never {
 
 const escapeLike = (text: string): string => text.replace(/[\\%_]/g, (c) => `\\${c}`);
 
-const EVENT_INSERT = `INSERT INTO upikit_payment_events (id, payment_id, type, actor, data, created_at)
+const EVENT_INSERT = `INSERT INTO settleupi_payment_events (id, payment_id, type, actor, data, created_at)
   VALUES ($1, $2, $3, $4, $5::jsonb, $6::timestamptz)`;
 
 function eventParams(event: PaymentEvent): unknown[] {
@@ -121,7 +127,7 @@ export class PostgresStore implements UpiStore {
     try {
       await this.tx(async (client) => {
         await client.query(
-          `INSERT INTO upikit_payments (
+          `INSERT INTO settleupi_payments (
              id, slug, reference, amount_paise, currency, payee_vpa, payee_name, note,
              customer_name, customer_contact, status, utr, payer_name, reject_reason,
              submitted_at, decided_at, decided_by, expires_at, created_at, updated_at, metadata
@@ -160,18 +166,20 @@ export class PostgresStore implements UpiStore {
   }
 
   async getById(id: string): Promise<Payment | null> {
-    const { rows } = await this.pool.query('SELECT * FROM upikit_payments WHERE id = $1', [id]);
+    const { rows } = await this.pool.query('SELECT * FROM settleupi_payments WHERE id = $1', [id]);
     return rows[0] ? toPayment(rows[0]) : null;
   }
 
   async getBySlug(slug: string): Promise<Payment | null> {
-    const { rows } = await this.pool.query('SELECT * FROM upikit_payments WHERE slug = $1', [slug]);
+    const { rows } = await this.pool.query('SELECT * FROM settleupi_payments WHERE slug = $1', [
+      slug,
+    ]);
     return rows[0] ? toPayment(rows[0]) : null;
   }
 
   async listEvents(paymentId: string): Promise<PaymentEvent[]> {
     const { rows } = await this.pool.query(
-      'SELECT * FROM upikit_payment_events WHERE payment_id = $1 ORDER BY seq',
+      'SELECT * FROM settleupi_payment_events WHERE payment_id = $1 ORDER BY seq',
       [paymentId],
     );
     return rows.map(toEvent);
@@ -180,7 +188,7 @@ export class PostgresStore implements UpiStore {
   async list(filter: ListFilter): Promise<Payment[]> {
     const like = filter.q ? `%${escapeLike(filter.q)}%` : null;
     const { rows } = await this.pool.query(
-      `SELECT * FROM upikit_payments
+      `SELECT * FROM settleupi_payments
        WHERE ($1::text IS NULL OR status = $1)
          AND ($2::timestamptz IS NULL
               OR created_at < $2::timestamptz
@@ -219,13 +227,13 @@ export class PostgresStore implements UpiStore {
         // The WHERE on status is the optimistic lock: two concurrent approvals both read
         // "submitted", but only one UPDATE still matches once the other has committed.
         const { rows } = await client.query(
-          `UPDATE upikit_payments SET ${sets.join(', ')} WHERE id = $1 AND status = $2 RETURNING *`,
+          `UPDATE settleupi_payments SET ${sets.join(', ')} WHERE id = $1 AND status = $2 RETURNING *`,
           params,
         );
         if (!rows[0]) {
-          const exists = await client.query('SELECT 1 FROM upikit_payments WHERE id = $1', [id]);
-          if (exists.rowCount === 0) throw new UpiKitError('NOT_FOUND', 'Payment not found.');
-          throw new UpiKitError(
+          const exists = await client.query('SELECT 1 FROM settleupi_payments WHERE id = $1', [id]);
+          if (exists.rowCount === 0) throw new SettleUpiError('NOT_FOUND', 'Payment not found.');
+          throw new SettleUpiError(
             'CONFLICT',
             'The payment was changed by someone else. Reload and retry.',
           );
@@ -240,9 +248,9 @@ export class PostgresStore implements UpiStore {
 
   async findLiveByUtrs(utrs: string[]): Promise<Payment[]> {
     if (utrs.length === 0) return [];
-    // Same predicate as the partial unique index upikit_payments_utr_active, so it is used.
+    // Same predicate as the partial unique index settleupi_payments_utr_active, so it is used.
     const { rows } = await this.pool.query(
-      `SELECT * FROM upikit_payments
+      `SELECT * FROM settleupi_payments
        WHERE status IN ('submitted', 'approved') AND utr = ANY($1::text[])`,
       [utrs],
     );
@@ -251,7 +259,7 @@ export class PostgresStore implements UpiStore {
 
   async findExpirable(now: string, limit: number): Promise<Payment[]> {
     const { rows } = await this.pool.query(
-      `SELECT * FROM upikit_payments
+      `SELECT * FROM settleupi_payments
        WHERE status = 'created' AND expires_at IS NOT NULL AND expires_at <= $1::timestamptz
        ORDER BY expires_at LIMIT $2`,
       [now, limit],
@@ -265,7 +273,7 @@ export class PostgresStore implements UpiStore {
     let pendingVerificationPaise = 0;
     const totals = await this.pool.query(
       `SELECT status, COUNT(*)::int AS n, COALESCE(SUM(amount_paise), 0)::text AS paise
-       FROM upikit_payments GROUP BY status`,
+       FROM settleupi_payments GROUP BY status`,
     );
     for (const row of totals.rows) {
       counts[row.status as PaymentStatus] = row.n as number;
@@ -275,7 +283,7 @@ export class PostgresStore implements UpiStore {
     const daily = await this.pool.query(
       `SELECT to_char(decided_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day,
               SUM(amount_paise)::text AS paise
-       FROM upikit_payments
+       FROM settleupi_payments
        WHERE status = 'approved' AND decided_at >= $1::timestamptz
        GROUP BY day`,
       [last7DaysStart(now).toISOString()],

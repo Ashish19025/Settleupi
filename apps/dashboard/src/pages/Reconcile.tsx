@@ -4,7 +4,7 @@ import {
   type ReconcileResponse,
   type ReconcileResult,
   type StatementLine,
-} from '@upikit/core';
+} from '@settleupi/core';
 import { client, errorMessage } from '../api';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ErrorBanner, PageHeader } from '../components/ui';
@@ -234,8 +234,8 @@ export function ReconcilePage() {
           />
         </div>
         <p className="privacy">
-          Your statement is sent only to your own UPIKit server, never to a third party, and it is
-          not stored. Only payments waiting for verification can be approved; ones you already
+          Your statement is sent only to your own SettleUPI server, never to a third party, and it
+          is not stored. Only payments waiting for verification can be approved; ones you already
           approved are listed separately.
         </p>
         {error && <ErrorBanner message={error} />}

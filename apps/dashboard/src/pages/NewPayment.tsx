@@ -1,6 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { assertAmountPaise, formatInr, toPaise, UpiKitError, type Payment } from '@upikit/core';
-import { CopyButton, UpiQrCode } from '@upikit/react';
+import {
+  assertAmountPaise,
+  formatInr,
+  toPaise,
+  SettleUpiError,
+  type Payment,
+} from '@settleupi/core';
+import { CopyButton, UpiQrCode } from '@settleupi/react';
 import { api, client, errorMessage } from '../api';
 import { PageHeader } from '../components/ui';
 import { payerLink } from '../format';
@@ -21,7 +27,7 @@ function parseAmount(text: string): { paise?: number; error?: string } {
     assertAmountPaise(paise);
     return { paise };
   } catch (err) {
-    return { error: err instanceof UpiKitError ? err.message : 'Enter a valid amount.' };
+    return { error: err instanceof SettleUpiError ? err.message : 'Enter a valid amount.' };
   }
 }
 

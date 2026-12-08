@@ -1,7 +1,7 @@
-import { UpiCollect } from '@upikit/server';
-import type { UpiStore } from '@upikit/server';
-import { UpiKitError } from '@upikit/core';
-import type { Payee } from '@upikit/core';
+import { UpiCollect } from '@settleupi/server';
+import type { UpiStore } from '@settleupi/server';
+import { SettleUpiError } from '@settleupi/core';
+import type { Payee } from '@settleupi/core';
 
 /**
  * Obviously fake demo data: made-up names, example UPI IDs, UTRs from a fixed formula.
@@ -98,7 +98,7 @@ export async function seedDemoData(
 ): Promise<DemoResult> {
   // Seeding twice would collide on the fixed UTRs halfway through; refuse up front instead.
   if ((await store.list({ q: ROWS[0]!.customer, limit: 1 })).length > 0) {
-    throw new UpiKitError('CONFLICT', 'Demo data is already present.');
+    throw new SettleUpiError('CONFLICT', 'Demo data is already present.');
   }
 
   let clock = realNow;

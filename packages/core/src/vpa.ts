@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /**
  * A UPI ID (VPA) looks like `name@bank`: a handle of letters, digits, dot, dash or
@@ -17,7 +17,7 @@ export function isValidVpa(vpa: unknown): vpa is string {
 
 export function assertVpa(vpa: unknown): string {
   if (!isValidVpa(vpa)) {
-    throw new UpiKitError(
+    throw new SettleUpiError(
       'VALIDATION_ERROR',
       'UPI ID must look like name@bank (letters, digits, dot, dash or underscore).',
     );

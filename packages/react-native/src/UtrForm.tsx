@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { isValidUtr, normalizeUtr } from '@upikit/core';
+import { isValidUtr, normalizeUtr } from '@settleupi/core';
 import { friendlyError } from './messages';
 import { useUpiTheme } from './theme';
 

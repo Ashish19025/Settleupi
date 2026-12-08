@@ -1,12 +1,12 @@
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 import {
   MemoryStore,
   PostgresStore,
   UpiCollect,
   createUpiRouter,
   upiErrorHandler,
-} from '@upikit/server';
-import type { UpiStore } from '@upikit/server';
+} from '@settleupi/server';
+import type { UpiStore } from '@settleupi/server';
 import cors from 'cors';
 import express from 'express';
 import type { Express, RequestHandler } from 'express';
@@ -68,7 +68,7 @@ function limiter(rule: Limit, message: string, skipSuccessfulRequests = false): 
     legacyHeaders: false,
     skipSuccessfulRequests,
     // Hand over to the shared error handler so the body matches every other error.
-    handler: (_req, _res, next) => next(new UpiKitError('RATE_LIMITED', message)),
+    handler: (_req, _res, next) => next(new SettleUpiError('RATE_LIMITED', message)),
   });
 }
 
@@ -126,7 +126,7 @@ export function createApp(options: CreateAppOptions): AppContext {
           ? (body as { password?: unknown }).password
           : undefined;
       if (!passwordMatches(password, config.adminPassword)) {
-        throw new UpiKitError('UNAUTHORIZED', 'Incorrect password.');
+        throw new SettleUpiError('UNAUTHORIZED', 'Incorrect password.');
       }
       res.setHeader('Cache-Control', 'no-store');
       res.json(issueToken(config.sessionSecret, options.now?.()));
@@ -134,9 +134,9 @@ export function createApp(options: CreateAppOptions): AppContext {
   );
 
   app.get('/auth/me', admin, (req, res) => {
-    const exp = (req as { upikitTokenExp?: number }).upikitTokenExp;
+    const exp = (req as { settleupiTokenExp?: number }).settleupiTokenExp;
     res.json({
-      actor: (req as { upikitActor?: string }).upikitActor,
+      actor: (req as { settleupiActor?: string }).settleupiActor,
       expiresAt: new Date(exp ?? 0).toISOString(),
     });
   });

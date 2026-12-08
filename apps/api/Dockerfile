@@ -1,21 +1,21 @@
 # syntax=docker/dockerfile:1
-# Build from the repository root:  docker build -f apps/api/Dockerfile -t upikit-api .
+# Build from the repository root:  docker build -f apps/api/Dockerfile -t settleupi-api .
 
 # ---- build: install everything the API needs, compile core -> server -> api
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY . .
 # Only the api workspace and the workspaces it depends on (core, server) are installed.
-RUN npm ci --workspace=@upikit/api --include-workspace-root \
- && npm run build -w @upikit/core \
- && npm run build -w @upikit/server \
- && npm run build -w @upikit/api
+RUN npm ci --workspace=@settleupi/api --include-workspace-root \
+ && npm run build -w @settleupi/core \
+ && npm run build -w @settleupi/server \
+ && npm run build -w @settleupi/api
 
 # ---- deps: production dependencies only
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY . .
-RUN npm ci --omit=dev --workspace=@upikit/api \
+RUN npm ci --omit=dev --workspace=@settleupi/api \
  && npm cache clean --force
 # Compiled output and SQL from the build stage; drop sources we no longer need.
 COPY --from=build /app/packages/core/dist packages/core/dist

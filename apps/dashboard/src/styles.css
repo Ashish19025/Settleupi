@@ -1,4 +1,4 @@
-/* UPIKit dashboard — one stylesheet, organised: tokens, base, shell, components, pages. */
+/* SettleUPI dashboard — one stylesheet, organised: tokens, base, shell, components, pages. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -375,7 +375,7 @@ code {
   margin: var(--s4) 0;
 }
 /* Library buttons inside our cards follow the dashboard look. */
-.actions .upk-button {
+.actions .stl-button {
   min-height: 2.5rem;
   border: 1px solid var(--border);
   color: var(--text);

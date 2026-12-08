@@ -6,8 +6,8 @@ import {
   type Payment,
   type PaymentEventType,
   type PaymentWithEvents,
-} from '@upikit/core';
-import { CopyButton, PaymentStatusBadge } from '@upikit/react';
+} from '@settleupi/core';
+import { CopyButton, PaymentStatusBadge } from '@settleupi/react';
 import { client, errorMessage } from '../api';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Dialog } from '../components/Dialog';

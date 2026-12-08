@@ -1,6 +1,6 @@
 import type { PaymentStatus } from './status';
 
-/** The merchant's own UPI ID and display name. UPIKit never holds money: it goes straight here. */
+/** The merchant's own UPI ID and display name. SettleUPI never holds money: it goes straight here. */
 export interface Payee {
   vpa: string;
   name: string;

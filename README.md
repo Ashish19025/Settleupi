@@ -1,9 +1,9 @@
-# UPIKit
+# SettleUPI
 
 **Open-source UPI collect & reconcile toolkit.** Ask for a UPI payment with a
 link and a QR code, let the payer submit their 12-digit UTR, and confirm it by
 hand or by matching your bank statement. Money goes straight from the payer to
-**your own UPI ID** — UPIKit never holds, routes or moves funds.
+**your own UPI ID** — SettleUPI never holds, routes or moves funds.
 
 It comes in two shapes:
 
@@ -13,7 +13,7 @@ It comes in two shapes:
   an Express module, and ready-made checkout UI for **React (web)** and
   **React Native (mobile)**.
 
-> UPIKit is a bookkeeping and reconciliation tool, not a payment gateway or
+> SettleUPI is a bookkeeping and reconciliation tool, not a payment gateway or
 > aggregator. Read [docs/legal-note.md](docs/legal-note.md) before using it for
 > a business.
 
@@ -43,10 +43,10 @@ screenshots is made-up demo data.
 - [Quick start (Docker)](#quick-start-docker)
 - [Packages](#packages)
 - [Use the libraries](#use-the-libraries)
-  - [@upikit/core](#upikitcore)
-  - [@upikit/server](#upikitserver)
-  - [@upikit/react](#upikitreact)
-  - [@upikit/react-native](#upikitreact-native)
+  - [@settleupi/core](#settleupicore)
+  - [@settleupi/server](#settleupiserver)
+  - [@settleupi/react](#settleupireact)
+  - [@settleupi/react-native](#settleupireact-native)
 - [HTTP API](#http-api)
 - [Develop](#develop)
 - [Documentation](#documentation)
@@ -96,8 +96,8 @@ UTR **and** exactly the expected amount on a **credit** row.
 You need Docker Desktop (or Docker Engine with Compose v2).
 
 ```bash
-git clone <your-fork-url> upikit
-cd upikit
+git clone <your-fork-url> settleupi
+cd settleupi
 cp .env.example .env
 ```
 
@@ -132,7 +132,7 @@ to delete the database too.
 2. **Settings** — check the UPI ID and name payers will see. Changes apply to
    new payments; existing links keep the payee they were created with.
 3. **New payment** — enter an amount (and a note or customer if you like). You
-   get a reference such as `UPK7F3K2Q9MA` and a payer link `/pay/<slug>`.
+   get a reference such as `STL7F3K2Q9MA` and a payer link `/pay/<slug>`.
 4. Open the payer link on your phone, or in another browser window. It shows
    the QR code, "Pay with UPI" buttons and a box for the UTR. Type any 12
    digits, for example `412345678901`. The payment becomes **submitted**.
@@ -161,10 +161,10 @@ The seed refuses to run twice on the same database. Use
 
 | Package                                            | What it is                                                                                                                                              |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`@upikit/core`](packages/core)                    | UPI links, QR SVG, UTR/VPA checks, paise maths, state machine, statement parser, reconciler, typed HTTP client. No runtime dependencies on a framework. |
-| [`@upikit/server`](packages/server)                | Express router + Postgres and in-memory stores. Mount it in your own API.                                                                               |
-| [`@upikit/react`](packages/react)                  | Web checkout components and hook.                                                                                                                       |
-| [`@upikit/react-native`](packages/react-native)    | Mobile checkout components, app picker and hook.                                                                                                        |
+| [`@settleupi/core`](packages/core)                 | UPI links, QR SVG, UTR/VPA checks, paise maths, state machine, statement parser, reconciler, typed HTTP client. No runtime dependencies on a framework. |
+| [`@settleupi/server`](packages/server)             | Express router + Postgres and in-memory stores. Mount it in your own API.                                                                               |
+| [`@settleupi/react`](packages/react)               | Web checkout components and hook.                                                                                                                       |
+| [`@settleupi/react-native`](packages/react-native) | Mobile checkout components, app picker and hook.                                                                                                        |
 | [`apps/api`](apps/api)                             | The standalone API used by Docker (login, settings, the router).                                                                                        |
 | [`apps/dashboard`](apps/dashboard)                 | The merchant dashboard (Vite + React, served by nginx).                                                                                                 |
 | [`examples/expo-checkout`](examples/expo-checkout) | A minimal Expo app using the React Native package.                                                                                                      |
@@ -172,9 +172,9 @@ The seed refuses to run twice on the same database. Use
 ## Use the libraries
 
 The packages are not on npm yet. Until they are, build them here and install
-from the folder (`npm install ../upikit/packages/core`) or with `npm pack`.
+from the folder (`npm install ../settleupi/packages/core`) or with `npm pack`.
 
-### @upikit/core
+### @settleupi/core
 
 ```ts
 import {
@@ -186,7 +186,7 @@ import {
   parseStatementCsv,
   reconcile,
   createUpiClient,
-} from '@upikit/core';
+} from '@settleupi/core';
 
 const amountPaise = toPaise('499'); // 49900
 formatInr(amountPaise); // "₹499.00"
@@ -195,9 +195,9 @@ const uri = buildUpiUri({
   payeeVpa: 'demo.store@okaxis',
   payeeName: 'Demo Store',
   amountPaise,
-  note: 'UPK7F3K2Q9MA',
+  note: 'STL7F3K2Q9MA',
 });
-// upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.00&cu=INR&tn=UPK7F3K2Q9MA
+// upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.00&cu=INR&tn=STL7F3K2Q9MA
 
 const svg = qrSvg(uri); // a self-contained <svg> string
 
@@ -226,7 +226,7 @@ Main exports:
 | Status     | `PAYMENT_STATUSES`, `canTransition`, `assertTransition`, `isTerminal`, `effectiveStatus`, `STATUS_LABELS`               |
 | Statements | `parseStatementCsv`, `parseCsv`, `reconcile`                                                                            |
 | Client     | `createUpiClient` — every route in [HTTP API](#http-api), typed                                                         |
-| Errors     | `UpiKitError`, `isUpiKitError`, `ERROR_HTTP_STATUS`                                                                     |
+| Errors     | `SettleUpiError`, `isSettleUpiError`, `ERROR_HTTP_STATUS`                                                               |
 
 The client:
 
@@ -242,26 +242,26 @@ await upi.createPayment({ amountPaise: 49900, note: 'Order 1042' });
 await upi.reconcile({ csv, apply: false }); // preview; apply: true approves matches
 ```
 
-Errors come back as `UpiKitError` with a `code` (`VALIDATION_ERROR`,
+Errors come back as `SettleUpiError` with a `code` (`VALIDATION_ERROR`,
 `NOT_FOUND`, `INVALID_TRANSITION`, …) and the HTTP status.
 
-### @upikit/server
+### @settleupi/server
 
-Add UPI collect to an existing Express API. You bring the login; UPIKit brings
+Add UPI collect to an existing Express API. You bring the login; SettleUPI brings
 the payment rules, the storage and the routes.
 
 ```bash
-npm install @upikit/server @upikit/core express pg
+npm install @settleupi/server @settleupi/core express pg
 ```
 
 ```ts
 import express from 'express';
 import pg from 'pg';
-import { createUpiCollect, createUpiRouter, PostgresStore, migrate } from '@upikit/server';
-import type { ActorRequest } from '@upikit/server';
+import { createUpiCollect, createUpiRouter, PostgresStore, migrate } from '@settleupi/server';
+import type { ActorRequest } from '@settleupi/server';
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-await migrate(pool); // creates upikit_payments + upikit_payment_events, safe to run on every boot
+await migrate(pool); // creates settleupi_payments + settleupi_payment_events, safe to run on every boot
 
 const collect = createUpiCollect({
   store: new PostgresStore(pool),
@@ -273,12 +273,12 @@ const app = express();
 app.use(
   '/api/upi',
   createUpiRouter(collect, {
-    // Your own auth. Reject with 401, or set req.upikitActor to the user's id.
+    // Your own auth. Reject with 401, or set req.settleupiActor to the user's id.
     authenticate: (req, res, next) => {
       const user = yourSessionLookup(req);
       if (!user)
         return res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Sign in' } });
-      (req as ActorRequest).upikitActor = user.id;
+      (req as ActorRequest).settleupiActor = user.id;
       next();
     },
   }),
@@ -302,18 +302,18 @@ API. Put a limiter in front of `POST /public/payments/:slug/utr` at least;
 [`apps/api/src/app.ts`](apps/api/src/app.ts) shows one way with
 `express-rate-limit`.
 
-### @upikit/react
+### @settleupi/react
 
 A ready-made checkout page for the web, plus the pieces it is built from. No UI
 library, and the QR code is drawn locally (no third-party QR service).
 
 ```sh
-npm install @upikit/react @upikit/core
+npm install @settleupi/react @settleupi/core
 ```
 
 ```tsx
-import '@upikit/react/styles.css';
-import { UpiCheckout } from '@upikit/react';
+import '@settleupi/react/styles.css';
+import { UpiCheckout } from '@settleupi/react';
 
 export function PayPage({ slug }: { slug: string }) {
   return (
@@ -342,28 +342,28 @@ while the tab is hidden, and stops once the payment reaches a final state.
 | `CopyButton`         | Clipboard button with a "Copied" confirmation                               |
 | `useUpiPayment`      | The hook behind the page: `{ payment, loading, error, submitUtr, refresh }` |
 
-**Theming:** every class starts with `upk-` and every colour is a CSS
+**Theming:** every class starts with `stl-` and every colour is a CSS
 variable, so you can restyle it without forking:
 
 ```css
 :root {
-  --upk-accent: #0b7285;
-  --upk-radius: 8px;
+  --stl-accent: #0b7285;
+  --stl-radius: 8px;
 }
 ```
 
-Dark mode follows the system setting. Add the class `upk-dark` or `upk-light`
+Dark mode follows the system setting. Add the class `stl-dark` or `stl-light`
 to force one. All props and variables are listed in
 [packages/react/README.md](packages/react/README.md).
 
-### @upikit/react-native
+### @settleupi/react-native
 
 ```bash
-npm install @upikit/react-native @upikit/core react-native-svg
+npm install @settleupi/react-native @settleupi/core react-native-svg
 ```
 
 ```tsx
-import { UpiCheckout } from '@upikit/react-native';
+import { UpiCheckout } from '@settleupi/react-native';
 import * as Clipboard from 'expo-clipboard';
 
 export function PayScreen({ slug }: { slug: string }) {
@@ -434,7 +434,7 @@ headers it used), `summary` (counts) and `applied` (ids approved by this call).
 **Standalone app only — [`apps/api`](apps/api)**
 
 The Docker API wraps the router above with a single-merchant login and
-settings. If you mount `@upikit/server` in your own API, you bring these
+settings. If you mount `@settleupi/server` in your own API, you bring these
 yourself.
 
 | Method | Path          | Does                                                                                     |
@@ -501,8 +501,8 @@ Run the app without Docker images (database still in Docker):
 
 ```bash
 # 1. A throwaway Postgres on port 5433 (so it never clashes with a local 5432)
-docker run -d --name upikit-dev-db \
-  -e POSTGRES_USER=upikit -e POSTGRES_PASSWORD=upikit -e POSTGRES_DB=upikit \
+docker run -d --name settleupi-dev-db \
+  -e POSTGRES_USER=settleupi -e POSTGRES_PASSWORD=settleupi -e POSTGRES_DB=settleupi \
   -p 127.0.0.1:5433:5432 postgres:16-alpine
 
 # 2. Build the packages once (the apps import their compiled output)
@@ -510,7 +510,7 @@ npm install
 npm run build
 
 # 3. The dev server does not read .env — export the variables in this shell
-export DATABASE_URL=postgres://upikit:upikit@localhost:5433/upikit
+export DATABASE_URL=postgres://settleupi:settleupi@localhost:5433/settleupi
 export ADMIN_PASSWORD=change-me-please
 export SESSION_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
 
@@ -519,12 +519,12 @@ npm run dev:api        # http://localhost:4000, creates its tables on start
 npm run dev:dashboard  # http://localhost:5173, proxies /api to :4000
 
 # Optional: demo data + a matching statement at apps/api/demo/sample-statement.csv
-npm run seed -w @upikit/api
+npm run seed -w @settleupi/api
 ```
 
-The dashboard proxies to `http://localhost:4000` by default; set `UPIKIT_API_URL`
+The dashboard proxies to `http://localhost:4000` by default; set `SETTLEUPI_API_URL`
 to point it at another API. When you are done:
-`docker rm -f upikit-dev-db`.
+`docker rm -f settleupi-dev-db`.
 
 The Postgres store tests run only when `DATABASE_URL` is set; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -544,6 +544,6 @@ Never commit a real bank statement or a `.env` file.
 
 ## License
 
-[MIT](LICENSE) © UPIKit contributors. UPI is a trademark of NPCI; Google Pay,
-PhonePe and Paytm are trademarks of their owners. UPIKit is not affiliated with
+[MIT](LICENSE) © SettleUPI contributors. UPI is a trademark of NPCI; Google Pay,
+PhonePe and Paytm are trademarks of their owners. SettleUPI is not affiliated with
 any of them.

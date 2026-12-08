@@ -1,4 +1,4 @@
-import { assertVpa } from '@upikit/core';
+import { assertVpa } from '@settleupi/core';
 
 export interface Config {
   /** Required by `main`; tests and `createApp({ store })` can leave it out. */

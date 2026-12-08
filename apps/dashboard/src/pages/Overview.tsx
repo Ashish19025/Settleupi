@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { formatInr, type Stats } from '@upikit/core';
-import { PaymentStatusBadge } from '@upikit/react';
+import { formatInr, type Stats } from '@settleupi/core';
+import { PaymentStatusBadge } from '@settleupi/react';
 import { client } from '../api';
 import { ErrorBanner, EmptyState, PageHeader, Skeleton } from '../components/ui';
 import { formatDateTime, formatDay } from '../format';

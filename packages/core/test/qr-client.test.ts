@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { UpiKitError, createUpiClient, qrMatrix, qrPath, qrSvg } from '../src';
+import { SettleUpiError, createUpiClient, qrMatrix, qrPath, qrSvg } from '../src';
 
 describe('QR', () => {
   const uri = 'upi://pay?pa=shop%40okaxis&pn=Asha&am=499.00&cu=INR';
@@ -44,7 +44,7 @@ describe('QR', () => {
   });
 
   it('refuses empty input', () => {
-    expect(() => qrMatrix('')).toThrow(UpiKitError);
+    expect(() => qrMatrix('')).toThrow(SettleUpiError);
   });
 });
 
@@ -76,7 +76,7 @@ describe('createUpiClient', () => {
     expect((publicInit.headers as Record<string, string>).Authorization).toBeUndefined();
   });
 
-  it('turns error JSON back into a UpiKitError with the same code', async () => {
+  it('turns error JSON back into a SettleUpiError with the same code', async () => {
     const client = createUpiClient({
       baseUrl: 'https://x.test',
       fetch: async () =>

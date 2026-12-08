@@ -8,7 +8,7 @@ describe('payments page', () => {
     const submitted = makePayment();
     const created = makePayment({
       id: 'pay_2',
-      reference: 'UPK-0002',
+      reference: 'STL-0002',
       status: 'created',
       utr: null,
       customerName: 'Meena',
@@ -20,7 +20,7 @@ describe('payments page', () => {
         if (req.query.get('cursor') === 'c1') {
           return {
             body: {
-              items: [makePayment({ id: 'pay_3', reference: 'UPK-0003' })],
+              items: [makePayment({ id: 'pay_3', reference: 'STL-0003' })],
               nextCursor: null,
             },
           };
@@ -29,12 +29,12 @@ describe('payments page', () => {
       },
     });
     renderApp('/payments');
-    expect(await screen.findByRole('button', { name: 'UPK-0001' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'STL-0001' })).toBeTruthy();
     expect(screen.getByRole('columnheader', { name: 'Status' })).toBeTruthy();
     expect(screen.getByText('Meena')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
-    expect(await screen.findByRole('button', { name: 'UPK-0003' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'STL-0003' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Load more' })).toBeNull();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Payment to verify' }));
@@ -51,7 +51,7 @@ describe('payments page', () => {
       'GET /payments': () => ({ body: { items: [makePayment()], nextCursor: null } }),
     });
     renderApp('/payments');
-    await screen.findByRole('button', { name: 'UPK-0001' });
+    await screen.findByRole('button', { name: 'STL-0001' });
     fireEvent.change(screen.getByLabelText('Search payments'), { target: { value: '4123' } });
     await waitFor(() => expect(api.calls.some((c) => c.query.get('q') === '4123')).toBe(true));
   });
@@ -80,9 +80,9 @@ describe('payments page', () => {
       },
     });
     renderApp('/payments');
-    fireEvent.click(await screen.findByRole('button', { name: 'UPK-0001' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'STL-0001' }));
 
-    const drawer = await screen.findByRole('dialog', { name: 'Payment UPK-0001' });
+    const drawer = await screen.findByRole('dialog', { name: 'Payment STL-0001' });
     expect(await within(drawer).findByText('412345678901')).toBeTruthy();
     expect(within(drawer).getByText('Customer submitted a UTR')).toBeTruthy();
 
@@ -117,8 +117,8 @@ describe('payments page', () => {
       }),
     });
     renderApp('/payments');
-    fireEvent.click(await screen.findByRole('button', { name: 'UPK-0001' }));
-    const drawer = await screen.findByRole('dialog', { name: 'Payment UPK-0001' });
+    fireEvent.click(await screen.findByRole('button', { name: 'STL-0001' }));
+    const drawer = await screen.findByRole('dialog', { name: 'Payment STL-0001' });
     fireEvent.click(await within(drawer).findByRole('button', { name: 'Reject' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'Reject this payment' });
@@ -145,8 +145,8 @@ describe('payments page', () => {
       'GET /payments/pay_1': () => ({ body: withEvents(payment) }),
     });
     renderApp('/payments');
-    fireEvent.click(await screen.findByRole('button', { name: 'UPK-0001' }));
-    const drawer = await screen.findByRole('dialog', { name: 'Payment UPK-0001' });
+    fireEvent.click(await screen.findByRole('button', { name: 'STL-0001' }));
+    const drawer = await screen.findByRole('dialog', { name: 'Payment STL-0001' });
     fireEvent.click(
       await within(drawer)
         .findByRole('button', { name: 'Cancel payment' })

@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import { UpiKitError } from '@upikit/core';
+import { SettleUpiError } from '@settleupi/core';
 import type { RequestHandler } from 'express';
 
 export const ADMIN_ACTOR = 'admin';
@@ -74,18 +74,18 @@ export function passwordMatches(given: unknown, expected: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-/** Express middleware: requires `Authorization: Bearer <token>` and sets `req.upikitActor`. */
+/** Express middleware: requires `Authorization: Bearer <token>` and sets `req.settleupiActor`. */
 export function requireAdmin(secret: string): RequestHandler {
   return (req, _res, next) => {
     const header = req.get('authorization') ?? '';
     const match = /^Bearer (\S+)$/.exec(header);
     const payload = match?.[1] ? verifyToken(match[1], secret) : null;
     if (!payload) {
-      next(new UpiKitError('UNAUTHORIZED', 'Sign in to continue.'));
+      next(new SettleUpiError('UNAUTHORIZED', 'Sign in to continue.'));
       return;
     }
-    (req as { upikitActor?: string }).upikitActor = payload.sub;
-    (req as { upikitTokenExp?: number }).upikitTokenExp = payload.exp;
+    (req as { settleupiActor?: string }).settleupiActor = payload.sub;
+    (req as { settleupiTokenExp?: number }).settleupiTokenExp = payload.exp;
     next();
   };
 }

@@ -2,17 +2,17 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-// Inside the monorepo the dashboard consumes @upikit/react straight from source, so
-// `npm run dev` and the tests never depend on a stale `dist/`. @upikit/core comes from
-// its built output (`npm run build -w @upikit/core` once).
+// Inside the monorepo the dashboard consumes @settleupi/react straight from source, so
+// `npm run dev` and the tests never depend on a stale `dist/`. @settleupi/core comes from
+// its built output (`npm run build -w @settleupi/core` once).
 const reactSrc = fileURLToPath(new URL('../../packages/react/src', import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
-      { find: '@upikit/react/styles.css', replacement: `${reactSrc}/styles.css` },
-      { find: /^@upikit\/react$/, replacement: `${reactSrc}/index.ts` },
+      { find: '@settleupi/react/styles.css', replacement: `${reactSrc}/styles.css` },
+      { find: /^@settleupi\/react$/, replacement: `${reactSrc}/index.ts` },
     ],
   },
   server: {
@@ -20,7 +20,7 @@ export default defineConfig({
     proxy: {
       // /api/payments -> http://localhost:4000/payments (prefix stripped), like nginx does in Docker.
       '/api': {
-        target: process.env.UPIKIT_API_URL ?? 'http://localhost:4000',
+        target: process.env.SETTLEUPI_API_URL ?? 'http://localhost:4000',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       },

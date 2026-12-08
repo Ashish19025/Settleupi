@@ -1,5 +1,5 @@
 import {
-  UpiKitError,
+  SettleUpiError,
   assertAmountPaise,
   assertTransition,
   assertUtr,
@@ -12,7 +12,7 @@ import {
   isExpired,
   parseStatementCsv,
   reconcile as reconcileStatement,
-} from '@upikit/core';
+} from '@settleupi/core';
 import type {
   CreatePaymentInput,
   ListPaymentsQuery,
@@ -27,7 +27,7 @@ import type {
   ReconcileResponse,
   Stats,
   SubmitUtrInput,
-} from '@upikit/core';
+} from '@settleupi/core';
 import { decodeCursor, encodeCursor } from './cursor';
 import type { PaymentPatch, UpiStore } from './store';
 import {
@@ -50,7 +50,7 @@ export interface UpiCollectOptions {
    * May be a function, read on each create, so a settings page can change it live.
    */
   defaultExpiryMinutes?: number | null | (() => number | null | Promise<number | null>);
-  /** Up to 6 letters/digits at the start of each reference. Default `UPK`. */
+  /** Up to 6 letters/digits at the start of each reference. Default `STL`. */
   referencePrefix?: string;
   /** Clock, injectable for tests. */
   now?: () => Date;
@@ -67,7 +67,7 @@ export interface ReconcileOptions {
  * Where the payee's merchant category code is remembered. The snapshot on `Payment` only
  * has vpa and name, so the optional `mc` goes in metadata to keep old links stable too.
  */
-export const MERCHANT_CODE_KEY = 'upikit.merchantCode';
+export const MERCHANT_CODE_KEY = 'settleupi.merchantCode';
 
 const DEFAULT_EXPIRY_MINUTES = 2880;
 const DEFAULT_PAGE_SIZE = 20;
@@ -77,8 +77,8 @@ const MAX_ID_LENGTH = 64;
 const SLUG_RETRIES = 3;
 const RECONCILE_QUEUE_CAP = 1000;
 
-function notFound(): UpiKitError {
-  return new UpiKitError('NOT_FOUND', 'Payment not found.');
+function notFound(): SettleUpiError {
+  return new SettleUpiError('NOT_FOUND', 'Payment not found.');
 }
 
 /**
@@ -86,7 +86,7 @@ function notFound(): UpiKitError {
  *
  * Lifecycle (enforced with core's `assertTransition`): created -> submitted -> approved |
  * rejected; created -> approved | cancelled | expired. Every change writes a
- * `PaymentEvent`. UPIKit never verifies money itself: approval is a human decision or a
+ * `PaymentEvent`. SettleUPI never verifies money itself: approval is a human decision or a
  * bank-statement match the merchant asked for.
  */
 export class UpiCollect {
@@ -104,7 +104,7 @@ export class UpiCollect {
     if (typeof this.defaultExpirySource !== 'function') {
       parseExpiryMinutes(this.defaultExpirySource, DEFAULT_EXPIRY_MINUTES);
     }
-    this.referencePrefix = options.referencePrefix ?? 'UPK';
+    this.referencePrefix = options.referencePrefix ?? 'STL';
     // Fail at construction, not on the first request.
     generateReference(this.referencePrefix);
     this.clock = options.now ?? (() => new Date());
@@ -173,7 +173,7 @@ export class UpiCollect {
         return payment;
       } catch (err) {
         // Slug/reference collisions are astronomically unlikely, but cheap to retry.
-        if (err instanceof UpiKitError && err.code === 'CONFLICT' && attempt < SLUG_RETRIES)
+        if (err instanceof SettleUpiError && err.code === 'CONFLICT' && attempt < SLUG_RETRIES)
           continue;
         throw err;
       }
@@ -231,7 +231,7 @@ export class UpiCollect {
     const payerName = optionalText(input.payerName, 'payerName', LIMITS.payerName);
 
     if (payment.status === 'expired') {
-      throw new UpiKitError(
+      throw new SettleUpiError(
         'PAYMENT_EXPIRED',
         'This payment link has expired. Ask the merchant for a new one.',
       );
@@ -333,7 +333,7 @@ export class UpiCollect {
           applied.push(payment.id);
         } catch (err) {
           if (
-            !(err instanceof UpiKitError) ||
+            !(err instanceof SettleUpiError) ||
             !['CONFLICT', 'INVALID_TRANSITION'].includes(err.code)
           ) {
             throw err;
@@ -410,7 +410,7 @@ export class UpiCollect {
     const payee =
       typeof this.payeeSource === 'function' ? await this.payeeSource() : this.payeeSource;
     if (!payee || typeof payee.vpa !== 'string' || typeof payee.name !== 'string') {
-      throw new UpiKitError('VALIDATION_ERROR', 'The payee UPI ID and name are not configured.');
+      throw new SettleUpiError('VALIDATION_ERROR', 'The payee UPI ID and name are not configured.');
     }
     return payee;
   }
@@ -460,7 +460,7 @@ export class UpiCollect {
       );
     } catch (err) {
       // Someone paid, cancelled or expired it first; whatever it is now is the truth.
-      if (err instanceof UpiKitError && err.code === 'CONFLICT') {
+      if (err instanceof SettleUpiError && err.code === 'CONFLICT') {
         return (await this.store.getById(payment.id)) ?? payment;
       }
       throw err;
@@ -491,7 +491,7 @@ export class UpiCollect {
         this.newEvent(payment.id, change.type, change.actor, change.data),
       );
     } catch (err) {
-      if (err instanceof UpiKitError && err.code === 'CONFLICT') {
+      if (err instanceof SettleUpiError && err.code === 'CONFLICT') {
         // Lost a race. Report the real reason (e.g. "an approved payment cannot become
         // approved") rather than a vague conflict, when the fresh state explains it.
         const fresh = await this.store.getById(payment.id);

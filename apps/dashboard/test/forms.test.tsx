@@ -141,7 +141,7 @@ describe('reconcile', () => {
     results: [
       {
         paymentId: 'p1',
-        reference: 'UPK-0001',
+        reference: 'STL-0001',
         utr: '412345678901',
         expectedPaise: 49950,
         outcome: 'matched',
@@ -149,7 +149,7 @@ describe('reconcile', () => {
       },
       {
         paymentId: 'p2',
-        reference: 'UPK-0002',
+        reference: 'STL-0002',
         utr: '412345678902',
         expectedPaise: 10000,
         outcome: 'amount_mismatch',
@@ -157,7 +157,7 @@ describe('reconcile', () => {
       },
       {
         paymentId: 'p3',
-        reference: 'UPK-0003',
+        reference: 'STL-0003',
         utr: '412345678903',
         expectedPaise: 5000,
         outcome: 'not_found',
@@ -167,7 +167,7 @@ describe('reconcile', () => {
     alreadyApproved: [
       {
         paymentId: 'p0',
-        reference: 'UPK-0000',
+        reference: 'STL-0000',
         utr: '412345678900',
         expectedPaise: 25000,
         line: { ...line, row: 2, narration: 'UPI/412345678900/Old', creditPaise: 25000 },
@@ -195,7 +195,7 @@ describe('reconcile', () => {
       },
     });
     renderApp('/reconcile');
-    expect(screen.getByText(/sent only to your own UPIKit server/)).toBeTruthy();
+    expect(screen.getByText(/sent only to your own SettleUPI server/)).toBeTruthy();
 
     fireEvent.click(await screen.findByRole('button', { name: 'Preview' }));
     expect(screen.getByRole('alert').textContent).toMatch(/Choose a CSV file or paste/);
@@ -219,7 +219,7 @@ describe('reconcile', () => {
       within(screen.getByRole('region', { name: 'Amount mismatch' })).getByText('₹90'),
     ).toBeTruthy();
     expect(
-      within(screen.getByRole('region', { name: 'Already approved' })).getByText('UPK-0000'),
+      within(screen.getByRole('region', { name: 'Already approved' })).getByText('STL-0000'),
     ).toBeTruthy();
     expect(screen.getByText(/Amount is not a number/)).toBeTruthy();
     expect(screen.getByText('narration = Narration')).toBeTruthy();
@@ -261,7 +261,7 @@ describe('public pay page', () => {
       'GET /public/payments/abc123': () => ({
         body: {
           slug: 'abc123',
-          reference: 'UPK-0001',
+          reference: 'STL-0001',
           amountPaise: 49950,
           currency: 'INR',
           payeeName: 'Asha Stores',

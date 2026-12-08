@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import Svg, { Path, Rect } from 'react-native-svg';
-import { qrMatrix, qrPath } from '@upikit/core';
+import { qrMatrix, qrPath } from '@settleupi/core';
 
 export interface UpiQrCodeProps {
   /** Usually the payment's `upiUri`. */

@@ -43,7 +43,7 @@ describe('UpiCheckout', () => {
     expect(await screen.findByText('Asha Stores')).toBeTruthy();
     expect(screen.getByText('₹499.50')).toBeTruthy();
     expect(screen.getByText(/Order 42/)).toBeTruthy();
-    expect(screen.getByText(/UPK-0001/)).toBeTruthy();
+    expect(screen.getByText(/STL-0001/)).toBeTruthy();
     expect(screen.getByRole('img', { name: 'UPI payment QR code' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Pay with UPI app' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'PhonePe' })).toBeTruthy();

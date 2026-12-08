@@ -6,7 +6,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ['react', 'react-native', 'react-native-svg', '@upikit/core'],
+  external: ['react', 'react-native', 'react-native-svg', '@settleupi/core'],
   esbuildOptions(options) {
     options.jsx = 'automatic';
   },

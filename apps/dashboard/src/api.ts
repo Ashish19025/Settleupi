@@ -1,10 +1,10 @@
-import { createUpiClient, isUpiKitErrorCode, UpiKitError } from '@upikit/core';
+import { createUpiClient, isSettleUpiErrorCode, SettleUpiError } from '@settleupi/core';
 
 /** nginx (Docker) and the Vite dev server both forward /api/* to the API with the prefix removed. */
 export const API_BASE = '/api';
 
-const TOKEN_KEY = 'upikit.token';
-const EXPIRES_KEY = 'upikit.tokenExpiresAt';
+const TOKEN_KEY = 'settleupi.token';
+const EXPIRES_KEY = 'settleupi.tokenExpiresAt';
 
 /** Shape assumed for POST /auth/login. */
 export interface LoginResponse {
@@ -93,7 +93,7 @@ async function requestJson<T>(
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new UpiKitError('NETWORK_ERROR', 'Could not reach the server.');
+    throw new SettleUpiError('NETWORK_ERROR', 'Could not reach the server.');
   }
   const text = await response.text();
   let json: unknown = null;
@@ -104,10 +104,10 @@ async function requestJson<T>(
   }
   if (!response.ok) {
     const err = (json as { error?: { code?: unknown; message?: unknown } } | null)?.error;
-    if (err && isUpiKitErrorCode(err.code)) {
-      throw new UpiKitError(err.code, String(err.message ?? 'Request failed.'));
+    if (err && isSettleUpiErrorCode(err.code)) {
+      throw new SettleUpiError(err.code, String(err.message ?? 'Request failed.'));
     }
-    throw new UpiKitError(
+    throw new SettleUpiError(
       response.status === 401 ? 'UNAUTHORIZED' : 'INTERNAL_ERROR',
       `Request failed with status ${response.status}.`,
     );

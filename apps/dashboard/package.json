@@ -1,8 +1,8 @@
 {
-  "name": "@upikit/dashboard",
+  "name": "@settleupi/dashboard",
   "version": "0.1.0",
   "private": true,
-  "description": "Self-hosted UPIKit merchant dashboard: create payment links, verify UTRs, reconcile bank statements.",
+  "description": "Self-hosted SettleUPI merchant dashboard: create payment links, verify UTRs, reconcile bank statements.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -13,8 +13,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@upikit/core": "^0.1.0",
-    "@upikit/react": "^0.1.0",
+    "@settleupi/core": "^0.1.0",
+    "@settleupi/react": "^0.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

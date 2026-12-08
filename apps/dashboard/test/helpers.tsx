@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
-import type { Payment, PaymentWithEvents, Stats } from '@upikit/core';
+import type { Payment, PaymentWithEvents, Stats } from '@settleupi/core';
 import { App } from '../src/App';
 import { storeSession } from '../src/api';
 import { AuthProvider } from '../src/auth';
@@ -67,7 +67,7 @@ export function makePayment(overrides: Partial<Payment> = {}): Payment {
   return {
     id: 'pay_1',
     slug: 'slug1',
-    reference: 'UPK-0001',
+    reference: 'STL-0001',
     amountPaise: 49950,
     currency: 'INR',
     payeeVpa: 'asha@okaxis',

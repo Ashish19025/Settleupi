@@ -1,4 +1,4 @@
-import { migrate } from '@upikit/server';
+import { migrate } from '@settleupi/server';
 import pg from 'pg';
 import { createApp } from './app';
 import { ConfigError, loadConfig } from './config';
@@ -35,7 +35,7 @@ async function main(): Promise<void> {
   sweep.unref();
 
   const server = app.listen(config.port, () => {
-    console.log(`UPIKit API listening on :${config.port}`);
+    console.log(`SettleUPI API listening on :${config.port}`);
   });
   // Longer than typical load-balancer idle timeouts, so keep-alive connections are not cut mid-request.
   server.keepAliveTimeout = 65_000;

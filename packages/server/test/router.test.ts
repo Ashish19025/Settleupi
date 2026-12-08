@@ -15,7 +15,7 @@ function build() {
           res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'nope' } });
           return;
         }
-        (req as { upikitActor?: string }).upikitActor = 'owner';
+        (req as { settleupiActor?: string }).settleupiActor = 'owner';
         next();
       },
     }),
@@ -255,7 +255,7 @@ describe('Express 4 compatibility', () => {
     const { collect } = makeCollect();
     const router = createUpiRouter(collect, {
       authenticate: (req, _res, next) => {
-        (req as { upikitActor?: string }).upikitActor = 'owner';
+        (req as { settleupiActor?: string }).settleupiActor = 'owner';
         next();
       },
     });

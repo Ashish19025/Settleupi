@@ -1,8 +1,8 @@
-import { isUpiKitError } from '@upikit/core';
+import { isSettleUpiError } from '@settleupi/core';
 
 /** Turns any thrown value into a sentence a payer can act on. */
 export function friendlyError(err: unknown): string {
-  if (isUpiKitError(err)) {
+  if (isSettleUpiError(err)) {
     switch (err.code) {
       case 'UTR_ALREADY_USED':
         return 'This UTR has already been used for another payment. Check the number in your UPI app and try again.';

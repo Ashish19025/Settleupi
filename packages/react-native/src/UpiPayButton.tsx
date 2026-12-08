@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text } from 'react-native';
-import { UPI_APPS, buildAppUri } from '@upikit/core';
+import { UPI_APPS, buildAppUri } from '@settleupi/core';
 import { useUpiTheme } from './theme';
 
 export type UpiAppChoice = 'any' | 'gpay' | 'phonepe' | 'paytm';

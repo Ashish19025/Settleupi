@@ -1,5 +1,5 @@
 {
-  "name": "@upikit/core",
+  "name": "@settleupi/core",
   "version": "0.1.0",
   "description": "Framework-agnostic UPI collect toolkit: UPI deep links, QR codes, UTR validation, payment state machine, bank-statement reconciliation and a typed HTTP client.",
   "license": "MIT",

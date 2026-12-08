@@ -25,7 +25,7 @@ describe('auth', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByRole('heading', { name: 'Payments' })).toBeTruthy();
     expect(getStoredToken()).toBe('tok123');
-    expect(sessionStorage.getItem('upikit.token')).toBe('tok123');
+    expect(sessionStorage.getItem('settleupi.token')).toBe('tok123');
     // Subsequent API calls carry the bearer token.
     const list = api.calls.find((c) => c.path === '/payments');
     expect(list?.headers.Authorization).toBe('Bearer tok123');

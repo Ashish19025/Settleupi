@@ -1,4 +1,4 @@
-import type { Payee } from '@upikit/core';
+import type { Payee } from '@settleupi/core';
 import { UpiCollect } from '../src/collect';
 import type { UpiStore } from '../src/store';
 import { MemoryStore } from '../src/memory-store';

@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "UPIKit Checkout",
-    "slug": "upikit-expo-checkout",
+    "name": "SettleUPI Checkout",
+    "slug": "settleupi-expo-checkout",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "dev.upikit.example",
+      "bundleIdentifier": "dev.settleupi.example",
       "infoPlist": {
         "LSApplicationQueriesSchemes": ["upi", "tez", "phonepe", "paytmmp"]
       }
     },
-    "android": { "package": "dev.upikit.example" },
+    "android": { "package": "dev.settleupi.example" },
     "plugins": ["./plugins/withUpiQueries.js"]
   }
 }

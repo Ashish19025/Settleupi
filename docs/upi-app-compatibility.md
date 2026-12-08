@@ -1,16 +1,16 @@
 # UPI links and app behaviour
 
 UPI deep links are simple on paper and fussy in practice. These are the choices
-UPIKit makes and why. App behaviour changes without notice, so treat this page
+SettleUPI makes and why. App behaviour changes without notice, so treat this page
 as field notes and test with the apps your customers use.
 
-## The link UPIKit builds
+## The link SettleUPI builds
 
 ```
-upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.00&cu=INR&tn=UPK7F3K2Q9MA
+upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.00&cu=INR&tn=STL7F3K2Q9MA
 ```
 
-| Field | Meaning                        | UPIKit's rule                                                                       |
+| Field | Meaning                        | SettleUPI's rule                                                                    |
 | ----- | ------------------------------ | ----------------------------------------------------------------------------------- |
 | `pa`  | payee UPI ID                   | required, lower-cased, format-checked                                               |
 | `pn`  | payee name                     | required, max 50 chars, plain characters only                                       |
@@ -26,7 +26,7 @@ upi://pay?pa=demo.store%40okaxis&pn=Demo%20Store&am=499.00&cu=INR&tn=UPK7F3K2Q9M
   link ("declined for security reasons"). `sanitizeUpiText` strips them and
   normalises accents (`Café` → `Cafe`).
 - **`mc` and `tr` on a personal UPI ID** can make an app treat the request as a
-  merchant payment and decline it. UPIKit sends them only when you configure a
+  merchant payment and decline it. SettleUPI sends them only when you configure a
   merchant code.
 - **Keep `pn` the same as the name on the bank account.** Some apps warn the
   payer when the names differ.

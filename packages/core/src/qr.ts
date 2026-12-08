@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 
 /**
  * QR codes for UPI links. The matrix is computed once here so every renderer — the SVG
@@ -17,7 +17,7 @@ export interface QrMatrix {
 }
 
 export function qrMatrix(text: string, errorCorrectionLevel: QrErrorLevel = 'M'): QrMatrix {
-  if (!text) throw new UpiKitError('VALIDATION_ERROR', 'Nothing to encode in the QR code.');
+  if (!text) throw new SettleUpiError('VALIDATION_ERROR', 'Nothing to encode in the QR code.');
   const qr = QRCode.create(text, { errorCorrectionLevel });
   const size = qr.modules.size;
   const cells: boolean[][] = [];

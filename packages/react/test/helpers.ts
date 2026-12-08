@@ -1,9 +1,9 @@
-import type { PublicPayment, UpiClient } from '@upikit/core';
+import type { PublicPayment, UpiClient } from '@settleupi/core';
 
 export function makePayment(overrides: Partial<PublicPayment> = {}): PublicPayment {
   return {
     slug: 'abc123',
-    reference: 'UPK-0001',
+    reference: 'STL-0001',
     amountPaise: 49950,
     currency: 'INR',
     payeeName: 'Asha Stores',

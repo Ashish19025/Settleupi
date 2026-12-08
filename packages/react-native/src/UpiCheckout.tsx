@@ -16,7 +16,7 @@ import {
   type PaymentStatus,
   type PublicPayment,
   type UpiClient,
-} from '@upikit/core';
+} from '@settleupi/core';
 import { PaymentStatusBadge } from './PaymentStatusBadge';
 import { UpiAppPicker } from './UpiAppPicker';
 import { UpiQrCode } from './UpiQrCode';

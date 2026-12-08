@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { isTerminal, isUpiKitError, type PublicPayment, type UpiClient } from '@upikit/core';
+import { isTerminal, isSettleUpiError, type PublicPayment, type UpiClient } from '@settleupi/core';
 
 export interface UseUpiPaymentOptions {
   client: UpiClient;
@@ -58,7 +58,7 @@ export function useUpiPayment(
   const terminal = payment ? isTerminal(payment.status) : false;
   // A link that does not exist will not start existing; stop asking. Other errors
   // (offline, server down) keep polling so the page recovers by itself.
-  const gone = isUpiKitError(error) && error.code === 'NOT_FOUND';
+  const gone = isSettleUpiError(error) && error.code === 'NOT_FOUND';
 
   // Fetch on mount, and again whenever the app returns to the foreground.
   useEffect(() => {

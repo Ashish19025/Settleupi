@@ -1,4 +1,4 @@
-import { UpiKitError } from './errors';
+import { SettleUpiError } from './errors';
 import { assertAmountPaise, paiseToAmountString, toPaise } from './money';
 import { assertVpa } from './vpa';
 
@@ -48,7 +48,7 @@ export function buildUpiUri(params: UpiUriParams): string {
   const pa = assertVpa(params.payeeVpa);
   const pn = sanitizeUpiText(params.payeeName ?? '', MAX_NAME);
   if (!pn) {
-    throw new UpiKitError('VALIDATION_ERROR', 'Payee name is required for a UPI link.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Payee name is required for a UPI link.');
   }
 
   const parts: Array<[string, string]> = [
@@ -58,7 +58,7 @@ export function buildUpiUri(params: UpiUriParams): string {
 
   if (params.merchantCode) {
     if (!/^\d{4}$/.test(params.merchantCode)) {
-      throw new UpiKitError('VALIDATION_ERROR', 'Merchant category code must be 4 digits.');
+      throw new SettleUpiError('VALIDATION_ERROR', 'Merchant category code must be 4 digits.');
     }
     parts.push(['mc', params.merchantCode]);
     if (params.reference) parts.push(['tr', sanitizeUpiText(params.reference, 35)]);
@@ -89,7 +89,7 @@ export interface ParsedUpiUri {
 /** Reads a `upi://pay?...` link back into fields — handy for tests and QR scanners. */
 export function parseUpiUri(uri: string): ParsedUpiUri {
   const match = /^upi:\/\/pay\?(.*)$/i.exec(uri.trim());
-  if (!match) throw new UpiKitError('VALIDATION_ERROR', 'Not a upi://pay link.');
+  if (!match) throw new SettleUpiError('VALIDATION_ERROR', 'Not a upi://pay link.');
   const fields = new Map<string, string>();
   for (const pair of (match[1] ?? '').split('&')) {
     if (!pair) continue;
@@ -100,12 +100,12 @@ export function parseUpiUri(uri: string): ParsedUpiUri {
     try {
       value = decodeURIComponent(raw.replace(/\+/g, ' '));
     } catch {
-      throw new UpiKitError('VALIDATION_ERROR', `Field "${key}" is not valid URL encoding.`);
+      throw new SettleUpiError('VALIDATION_ERROR', `Field "${key}" is not valid URL encoding.`);
     }
     fields.set(key, value);
   }
   const pa = fields.get('pa');
-  if (!pa) throw new UpiKitError('VALIDATION_ERROR', 'UPI link has no payee (pa).');
+  if (!pa) throw new SettleUpiError('VALIDATION_ERROR', 'UPI link has no payee (pa).');
   const am = fields.get('am');
   return {
     payeeVpa: assertVpa(pa),
@@ -146,10 +146,10 @@ export const UPI_APPS: readonly UpiAppInfo[] = [
 /** Same link, opened in one specific app: `upi://pay?…` → `phonepe://pay?…`. */
 export function buildAppUri(appId: UpiAppId, upiUri: string): string {
   const app = UPI_APPS.find((a) => a.id === appId);
-  if (!app) throw new UpiKitError('VALIDATION_ERROR', `Unknown UPI app "${appId}".`);
+  if (!app) throw new SettleUpiError('VALIDATION_ERROR', `Unknown UPI app "${appId}".`);
   const query = upiUri.indexOf('?');
   if (!/^upi:\/\/pay\?/i.test(upiUri) || query === -1) {
-    throw new UpiKitError('VALIDATION_ERROR', 'Expected a upi://pay link.');
+    throw new SettleUpiError('VALIDATION_ERROR', 'Expected a upi://pay link.');
   }
   return `${app.scheme}${upiUri.slice(query)}`;
 }

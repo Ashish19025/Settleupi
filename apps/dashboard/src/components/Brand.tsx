@@ -1,4 +1,4 @@
-/** UPIKit mark: a "U" cup with a rupee-style bar, drawn inline so there is no image request. */
+/** SettleUPI mark: a "U" cup with a rupee-style bar, drawn inline so there is no image request. */
 export function BrandMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">

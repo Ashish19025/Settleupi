@@ -18,7 +18,7 @@ const separateColumns = [
   'Account No: XXXXXXXX1234,,,,,',
   ',,,,,',
   'Date,Narration,Chq./Ref.No.,Value Dt,Withdrawal Amt.,Deposit Amt.,Closing Balance',
-  '01/12/26,UPI-ASHA K-asha@okaxis-412345678901-UPK7F3K2Q9MA,0000412345678901,01/12/26,,499.00,"10,499.00"',
+  '01/12/26,UPI-ASHA K-asha@okaxis-412345678901-STL7F3K2Q9MA,0000412345678901,01/12/26,,499.00,"10,499.00"',
   '01/12/26,UPI-RAVI-ravi@ybl-512345678901-PAYMENT,0000512345678901,01/12/26,,"1,250.50","11,749.50"',
   '02/12/26,ATM WDL,000000,02/12/26,"2,000.00",,"9,749.50"',
   '03/12/26,NEFT CR-SOMEONE-50100123456789,N123,03/12/26,,300.00,"10,049.50"',
@@ -85,10 +85,10 @@ describe('parseStatementCsv', () => {
 describe('reconcile', () => {
   const base = { status: 'submitted' as const };
   const payments: Array<Pick<Payment, 'id' | 'reference' | 'utr' | 'amountPaise' | 'status'>> = [
-    { ...base, id: 'p1', reference: 'UPK1', utr: '412345678901', amountPaise: 49900 },
-    { ...base, id: 'p2', reference: 'UPK2', utr: '512345678901', amountPaise: 125000 },
-    { ...base, id: 'p3', reference: 'UPK3', utr: '999988887777', amountPaise: 10000 },
-    { id: 'p4', reference: 'UPK4', utr: null, amountPaise: 300, status: 'created' },
+    { ...base, id: 'p1', reference: 'STL1', utr: '412345678901', amountPaise: 49900 },
+    { ...base, id: 'p2', reference: 'STL2', utr: '512345678901', amountPaise: 125000 },
+    { ...base, id: 'p3', reference: 'STL3', utr: '999988887777', amountPaise: 10000 },
+    { id: 'p4', reference: 'STL4', utr: null, amountPaise: 300, status: 'created' },
   ];
 
   it('classifies matched, amount mismatch, not found and unmatched credits', () => {

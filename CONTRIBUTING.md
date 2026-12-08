@@ -1,16 +1,16 @@
-# Contributing to UPIKit
+# Contributing to SettleUPI
 
 Thanks for helping. This is a small project with a few firm rules; reading this
 first will save you a review round.
 
 ## Ground rules
 
-1. **UPIKit never moves money.** No payouts, no holding funds, no "send money"
+1. **SettleUPI never moves money.** No payouts, no holding funds, no "send money"
    features. It creates payment requests to the merchant's own UPI ID and helps the
    merchant confirm them. Pull requests that change this will be closed.
 2. **Money is always integer paise.** Never a float, never rupees in a variable
    named `amount`. Use `toPaise`, `paiseToAmountString` and `formatInr` from
-   `@upikit/core`.
+   `@settleupi/core`.
 3. **Approval is a human decision or a statement match.** Nothing may approve a
    payment because a payer said so.
 4. **Every behaviour change ships with a test.**
@@ -29,9 +29,9 @@ npm test
 Run the Postgres store tests against a throwaway database:
 
 ```bash
-docker run -d --rm --name upikit-pg-test -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:16-alpine
-DATABASE_URL=postgres://postgres:test@localhost:55432/postgres npm test -w @upikit/server
-docker stop upikit-pg-test
+docker run -d --rm --name settleupi-pg-test -e POSTGRES_PASSWORD=test -p 55432:5432 postgres:16-alpine
+DATABASE_URL=postgres://postgres:test@localhost:55432/postgres npm test -w @settleupi/server
+docker stop settleupi-pg-test
 ```
 
 Work on the dashboard with hot reload (API on :4000, dashboard on :5173):
@@ -53,11 +53,11 @@ npm run dev:dashboard  # in another
 | `packages/react-native`  | The same components for React Native / Expo                    |
 | `apps/api`               | Demo API: admin login, settings, the server router             |
 | `apps/dashboard`         | Merchant dashboard + public `/pay/:slug` page                  |
-| `examples/expo-checkout` | Expo app that renders a payment with `@upikit/react-native`    |
+| `examples/expo-checkout` | Expo app that renders a payment with `@settleupi/react-native` |
 | `docs/`                  | Architecture, statement formats, UPI app notes, legal note     |
 
-`@upikit/core` has no dependency on the others; everything else depends on it. If
-you change core, rebuild it (`npm run build -w @upikit/core`) before testing the
+`@settleupi/core` has no dependency on the others; everything else depends on it. If
+you change core, rebuild it (`npm run build -w @settleupi/core`) before testing the
 packages that use it.
 
 ## Adding a bank statement format

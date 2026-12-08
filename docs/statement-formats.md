@@ -1,6 +1,6 @@
 # Bank statement formats
 
-`parseStatementCsv()` in `@upikit/core` reads CSV exports from most Indian banks
+`parseStatementCsv()` in `@settleupi/core` reads CSV exports from most Indian banks
 without a per-bank parser. It looks through the first 30 rows for a **header
 row** that has a description column and a money column, then reads every row
 below it.
@@ -28,7 +28,7 @@ A header row needs **narration** plus either **credit** or **amount**.
 
 ```csv
 Date,Narration,Chq./Ref.No.,Value Dt,Withdrawal Amt.,Deposit Amt.,Closing Balance
-01/12/26,UPI-ASHA K-asha@okaxis-412345678901-UPK7F3K2Q9MA,0000412345678901,01/12/26,,499.00,"10,499.00"
+01/12/26,UPI-ASHA K-asha@okaxis-412345678901-STL7F3K2Q9MA,0000412345678901,01/12/26,,499.00,"10,499.00"
 ```
 
 **One amount column** with a Cr/Dr marker, a `Cr`/`Dr` suffix, or a minus sign
@@ -44,7 +44,7 @@ Indian digit grouping (`1,25,000.00`), a leading `₹`, and a trailing `Cr`/`Dr`
 
 ## Where the UTR comes from
 
-A UPI credit's UTR is a 12-digit number. UPIKit collects candidates from the UTR
+A UPI credit's UTR is a 12-digit number. SettleUPI collects candidates from the UTR
 column, if there is one, and from any 12-digit run in the narration
 (`UPI-NAME-vpa@bank-412345678901-NOTE`). Longer reference columns that end in the
 UTR (`0000412345678901`) are handled too.

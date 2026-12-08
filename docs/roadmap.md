@@ -1,6 +1,6 @@
 # Roadmap and ideas
 
-Things that would fit UPIKit's scope (collect and reconcile, never move money).
+Things that would fit SettleUPI's scope (collect and reconcile, never move money).
 Open an issue before starting on one so we can agree on the shape.
 
 ## Next
@@ -20,7 +20,7 @@ Open an issue before starting on one so we can agree on the shape.
 - Partial payments and top-ups on one request.
 - Export approved payments as CSV for accounting.
 - More languages in the checkout UI (Hindi first).
-- A `@upikit/next` helper for the App Router.
+- A `@settleupi/next` helper for the App Router.
 
 ## Out of scope
 

@@ -7,8 +7,8 @@ import {
   STATUS_LABELS,
   type Payment,
   type PaymentStatus,
-} from '@upikit/core';
-import { PaymentStatusBadge } from '@upikit/react';
+} from '@settleupi/core';
+import { PaymentStatusBadge } from '@settleupi/react';
 import { client, errorMessage } from '../api';
 import { EmptyState, ErrorBanner, PageHeader, Skeleton } from '../components/ui';
 import { formatDateTime } from '../format';
