@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022"],
+    "types": ["jest"],
+    "noEmit": true
+  },
+  "include": ["src", "__tests__"]
+}

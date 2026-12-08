@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Written by `npm run seed -w @upikit/api`; its references only match the database it seeded.
+apps/api/demo/

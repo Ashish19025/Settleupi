@@ -1,0 +1,38 @@
+{
+  "name": "upikit-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "UPIKit — open-source UPI collect & reconcile toolkit: core library, Express server module, React and React Native UI, and a self-hosted merchant dashboard.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/server",
+    "packages/react",
+    "packages/react-native",
+    "apps/api",
+    "apps/dashboard"
+  ],
+  "scripts": {
+    "build": "npm run build -w @upikit/core && npm run build -w @upikit/server -w @upikit/react -w @upikit/react-native",
+    "build:apps": "npm run build -w @upikit/api -w @upikit/dashboard",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:api": "npm run dev -w @upikit/api",
+    "dev:dashboard": "npm run dev -w @upikit/dashboard",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

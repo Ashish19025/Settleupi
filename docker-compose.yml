@@ -1,0 +1,67 @@
+# UPIKit — full stack on one machine: Postgres + API + dashboard.
+#
+#   cp .env.example .env      # then set ADMIN_PASSWORD and SESSION_SECRET
+#   docker compose up --build -d
+#   open http://localhost:8080
+#
+# Every port is bound to 127.0.0.1 so nothing is reachable from your network by
+# accident. This file is for running UPIKit locally; see docs/architecture.md
+# before putting it on a server.
+
+name: upikit
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: upikit
+      POSTGRES_USER: upikit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-upikit-local-only}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U upikit -d upikit']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Uncomment to reach the database from your host (psql, a GUI client).
+    # ports:
+    #   - '127.0.0.1:5432:5432'
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://upikit:${POSTGRES_PASSWORD:-upikit-local-only}@db:5432/upikit
+      # Required. Compose refuses to start without them instead of using a weak default.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env (min 8 characters)}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env (min 32 characters)}
+      PAYEE_VPA: ${PAYEE_VPA:-demo.store@okaxis}
+      PAYEE_NAME: ${PAYEE_NAME:-Demo Store}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      # The dashboard's nginx sits in front of the API, so trust one proxy hop for
+      # client IPs (rate limiting uses them).
+      TRUST_PROXY: '1'
+    ports:
+      - '127.0.0.1:4000:4000'
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8080:80'
+
+volumes:
+  db-data:
